@@ -271,7 +271,7 @@ MinHeap<ElemType>::MinHeap(ElemType a[], int maxSize, int n)
         ['currentSize / 2 - 1', '以整数除法找最后一个非叶下标。空堆和单元素堆都跳过循环。'],
         ['FilterDown(i)', '依次处理课件例子的下标 3、2、1、0，最终 2 升到堆顶。']
       ]),
-      {type: 'complexity', time: '$O(n)$', space: '$O(1)$', note: '能下沉至少一层的起点至多有一半，能下沉至少两层的至多有四分之一，逐层相加为线性。辅助空间不计存放结果的堆数组。'}
+      {type: 'complexity', time: '$O(n)$', space: '$O(1)$', note: '能下沉至少一层的起点至多有一半，能下沉至少两层的至多有四分之一，逐层相加为线性。课件 p.113 按 $n/2$ 次 $O(\\log_2 n)$ 给出宽松上界 $O(n\\log_2 n)$，按层精确求和可收紧为 $O(n)$。辅助空间不计存放结果的堆数组。'}
     ],
     code: buildCode + '\n\n' + downCode.replace('@start', '@build').replace('@done', '@down'),
     fields: [heapValues, heapMode],

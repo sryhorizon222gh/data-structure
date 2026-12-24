@@ -6,8 +6,7 @@
   const pageType = document.body.dataset.page || (Number(document.body.dataset.chapter) ? 'chapter' : 'home');
   const current = Number(document.body.dataset.chapter || 0);
   const currentLessonId = document.body.dataset.lesson || '';
-  const root = ['lesson', 'topic'].includes(pageType) ? '../../' : pageType === 'chapter' ? '../' : '';
-  const currentTopic = document.body.dataset.topic;
+  const root = pageType === 'lesson' ? '../../' : pageType === 'chapter' ? '../' : '';
   const main = document.querySelector('main');
 
   const by = (selector, node = document) => node.querySelector(selector);
@@ -48,6 +47,7 @@
   const modeLabels = {
     concept: '概念对照',
     formula: '推导与规律',
+    storage: '存储结构',
     pointer: '指针与链接',
     recursion: '递归调用栈',
     algorithm: '过程演进',
@@ -79,39 +79,19 @@
     return rootNode;
   }
 
-  const topicSlug = (path, chapter) => chapter.topicSlugs?.[path.join('/')] ??
-    path.join('/').split('').map(char => char.charCodeAt(0).toString(16).padStart(4, '0')).join('');
-  function topicPath(node, chapter, slug) {
-    if (node.path && node.count >= 2 && topicSlug(node.path, chapter) === slug) return node.path;
-    for (const child of node.children) {
-      const found = topicPath(child, chapter, slug);
-      if (found) return found;
-    }
-    return null;
-  }
-  const topicHref = (chapter, slug) => lessonHref(chapter, 'topic-' + slug);
-
   function treeContainsCurrent(node, chapterNum) {
     if (chapterNum !== current) return false;
-    if (currentTopic && node.path && topicSlug(node.path, catalog[chapterNum - 1]) === currentTopic) return true;
     if (node.lessons.some(l => l.id === currentLessonId)) return true;
     return node.children.some(child => treeContainsCurrent(child, chapterNum));
   }
 
   function renderNavTree(node, chapterNum, depth = 1) {
-    const chapter = catalog[chapterNum - 1];
     let html = '';
     let branches = '';
     for (const child of node.children) {
       const open = treeContainsCurrent(child, chapterNum) || (pageType === 'chapter' && chapterNum === current && depth === 1);
-      const slug = topicSlug(child.path, chapter);
-      const link = child.count >= 2 && (chapterNum === 6 || chapter.topicPages)
-        ? '<a class="nav-topic" href="' + topicHref(chapterNum, slug) + '"' +
-          (current === chapterNum && currentTopic === slug ? ' aria-current="page"' : '') +
-          ' aria-label="连读' + escape(child.name) + '">连读</a>' : '';
       branches += '<details class="nav-branch" data-depth="' + depth + '"' + (open ? ' open' : '') + '>' +
-        '<summary>' + icon('chevron') + '<span>' + escape(child.name) + '</span>' +
-        link + '</summary>' +
+        '<summary>' + icon('chevron') + '<span>' + escape(child.name) + '</span></summary>' +
         '<div class="nav-branch-body">' + renderNavTree(child, chapterNum, depth + 1) + '</div></details>';
     }
     for (const lesson of node.lessons) {
@@ -121,7 +101,7 @@
         lessonHref(chapterNum, lesson.id) + '"' + (isActive ? ' aria-current="page"' : '') + '>' +
         escape(lesson.title) + '</a>';
     }
-    return chapterNum === 6 || chapter.topicPages ? html + branches : branches + html;
+    return chapterNum === 6 ? html + branches : branches + html;
   }
 
   // Header
@@ -170,8 +150,12 @@
     if (!active?.getClientRects().length) return;
     const item = active.getBoundingClientRect();
     const viewport = sidebar.getBoundingClientRect();
-    sidebar.scrollTop += Math.min(0, item.top - viewport.top) +
-      Math.max(0, item.bottom - viewport.bottom);
+    const pad = 24;
+    if (item.top < viewport.top + pad) {
+      sidebar.scrollTop += item.top - (viewport.top + pad);
+    } else if (item.bottom > viewport.bottom - pad) {
+      sidebar.scrollTop += item.bottom - (viewport.bottom - pad);
+    }
   };
   function saveSidebarScroll() {
     if (!sidebar.clientHeight) return;
@@ -286,14 +270,6 @@
     searchEmpty.hidden = totalMatches > 0;
   });
 
-  // Scroll active link into sidebar view
-  requestAnimationFrame(() => {
-    const activeLink = by('.sidebar a[aria-current="page"]');
-    if (activeLink && activeLink.scrollIntoView) {
-      activeLink.scrollIntoView({block: 'center', behavior: 'auto'});
-    }
-  });
-
   function footer() {
     return '<footer class="site-footer"><span>结构实验室 · 数据结构可视化讲解</span>' +
       '<a href="' + root + 'coverage.html">课件覆盖与页码对照</a></footer>';
@@ -335,6 +311,11 @@
         if (source[index] === '}') index++;
         return content;
       }
+      if (source[index] === '\\' && index + 1 < source.length && '{}|%_'.includes(source[index + 1])) {
+        const ch = source[index + 1];
+        index += 2;
+        return ch;
+      }
       const command = source.slice(index).match(/^\\([a-z]+)/i);
       if (command) {
         index += command[0].length;
@@ -358,10 +339,13 @@
       while (index < source.length && !(group && source[index] === '}')) {
         let base = atom();
         let sub = '', sup = '';
-        while (source[index] === '_' || source[index] === '^') {
-          const operator = source[index++];
-          if (operator === '_') sub = atom();
-          else sup = atom();
+        if (base.trim() && !/[,，。、;；:：]$/.test(base)) {
+          while ((source[index] === '_' || source[index] === '^') &&
+              index + 1 < source.length && !/\s/.test(source[index + 1])) {
+            const operator = source[index++];
+            if (operator === '_') sub = atom();
+            else sup = atom();
+          }
         }
         if (base === '∑' && (sub || sup)) {
           base = '<span class="math-sum"><sup>' + sup + '</sup><span>∑</span><sub>' + sub + '</sub></span>';
@@ -970,12 +954,9 @@
       let html = '';
       if (node.lessons.length) {
         html += '<ul class="dir-lesson-list">' + node.lessons.map(item => {
-          const full = byId.get(item.id);
-          const hook = full?.principle?.problem || full?.principle?.hook || '';
           return '<li class="dir-lesson-item"><a href="' + lessonHref(current, item.id) + '">' +
             '<span class="dir-lesson-title">' + escape(item.title) + '</span>' +
             '<span class="dir-lesson-pages">课件 p.' + escape(item.pages) + '</span>' +
-            (hook ? '<span class="dir-lesson-hook">' + formatRich(hook) + '</span>' : '') +
             '</a></li>';
         }).join('') + '</ul>';
       }
@@ -1045,136 +1026,14 @@
     }).join('');
   }
 
-  function renderStoryFlow(story, storyGraphs) {
-    if (!Array.isArray(story) || !story.length) return '';
-    return '<div class="story-flow">' + story.map(block => {
-      if (block.kind === 'branch') {
-        return '<details class="principle-extra"><summary>' + formatRich(block.question) + '</summary>' +
-          '<div class="principle-extra-body">' +
-            paragraphs(block.answer) +
-            (block.code ? '<pre class="story-code"><code>' + block.code.trim().split('\n').map(formatCode).join('\n') + '</code></pre>' : '') +
-            (block.panel ? '<div class="story-panel">' + panelHTML(block.panel, storyGraphs) + '</div>' : '') +
-          '</div></details>';
-      }
-      return '<section class="story-step">' +
-        (block.heading ? '<h3>' + formatRich(block.heading) + '</h3>' : '') +
-        paragraphs(block.prose) +
-        (block.code ? '<pre class="story-code"><code>' + block.code.trim().split('\n').map(formatCode).join('\n') + '</code></pre>' : '') +
-        (block.panel ? '<div class="story-panel">' + panelHTML(block.panel, storyGraphs) + '</div>' : '') +
-        (block.note ? '<aside class="principle-note' + toneClass(block.noteTone) + '">' + formatRich(block.note) + '</aside>' : '') +
-      '</section>';
-    }).join('') + '</div>';
-  }
-
-  function renderArticleProse(lesson, storyGraphs) {
-    const p = lesson.principle;
-    if (Array.isArray(p)) return '<div class="prose">' + paragraphs(p) + '</div>';
-
-    const spec = p.diagram && globalThis.DS_DIAGRAM_SPECS?.[p.diagram];
-    const figure = spec
-      ? '<figure class="principle-figure"><svg class="concept-svg" viewBox="' +
-        escape(spec.viewBox || '0 0 420 240') + '" role="img" aria-label="' +
-        escape(spec.label || lesson.title + '示意图') + '">' + spec.svg + '</svg>' +
-        (p.caption || spec.caption ? '<figcaption>' + formatRich(p.caption || spec.caption) + '</figcaption>' : '') +
-        '</figure>'
-      : '';
-
-    const lead = (p.problem ? '<p class="lead-question">' + formatRich(p.problem) + '</p>' : '') +
-      (p.hook ? '<p class="lead-hook">' + formatRich(p.hook) + '</p>' : '');
-
-    if (lesson.story?.length) {
-      const formulas = (p.formal?.formulas ?? []).map(({expr, purpose, symbols, example}) =>
-        '<div class="prose-formula"><div class="principle-formula"><span class="formula-tag">公式</span><span>' +
-        formatRich(expr) + '</span></div>' + paragraphs(purpose) + paragraphs(symbols) + paragraphs(example) + '</div>').join('');
-      return '<div class="prose">' + lead + renderStoryFlow(lesson.story, storyGraphs) + formulas + '</div>';
-    }
-
-    const {intuition, formal} = p;
-    const formulas = (formal?.formulas ?? []).map(({expr, purpose, symbols, example}) =>
-      '<div class="prose-formula"><div class="principle-formula"><span class="formula-tag">公式</span><span>' +
-      formatRich(expr) + '</span></div>' + paragraphs(purpose) + paragraphs(symbols) + paragraphs(example) + '</div>').join('');
-    const pitfall = p.pitfall
-      ? '<aside class="principle-note is-pitfall"><b>注意</b><span>' + formatRich(p.pitfall) + '</span></aside>'
-      : '';
-
-    return '<div class="prose">' +
-      lead +
-      paragraphs(p.points) +
-      figure +
-      paragraphs(intuition?.boundary) +
-      paragraphs(typeof formal === 'string' || Array.isArray(formal) ? formal : formal?.paragraphs) +
-      formulas +
-      (formal?.table ? proseTable(formal.table) : '') +
-      pitfall +
-    '</div>';
-  }
-
-  function renderFollowUps(lesson) {
-    const p = lesson.principle || {};
-    const items = [];
-    const addDetails = (title, bodyHtml, open = false) => {
-      if (!bodyHtml) return;
-      items.push('<details class="principle-extra"' + (open ? ' open' : '') + '><summary>' +
-        formatRich(title) + '</summary><div class="principle-extra-body">' + bodyHtml + '</div></details>');
-    };
-
-    (lesson.followUps || []).forEach(f => {
-      addDetails(f.question, paragraphs(f.answer));
-    });
-
-    (p.extra || []).forEach(sec => {
-      addDetails(sec.title, paragraphs(sec.points), Boolean(sec.open));
-    });
-
-    const derivations = (p.formal?.formulas ?? []).map(({expr, why}) =>
-      why ? '<div class="prose-detail"><b>' + formatRich(expr) + '</b>' + paragraphs(why) + '</div>' : '').join('');
-    addDetails('公式为什么成立', derivations);
-
-    const {intuition, codeGuide} = p;
-    const guideBody = paragraphs(typeof codeGuide === 'string' || Array.isArray(codeGuide) ? codeGuide : codeGuide?.paragraphs) +
-      (codeGuide?.vars?.length ? proseTable({headers: ['变量或结构', '作用'], rows: codeGuide.vars}) : '') +
-      labeledParagraphs([['设计思路', codeGuide?.decisions]]);
-    const walkAndCode = paragraphs(p.walkthrough) + (guideBody ? '<h4>关键变量与代码思路</h4>' + guideBody : '');
-    if (walkAndCode && !lesson.story?.length) {
-      addDetails(p.detailTitle || '结合例子与变量细看一遍', walkAndCode);
-    }
-
-    const mapping = intuition?.mapping;
-    const intuitionBody = paragraphs(typeof intuition === 'string' || Array.isArray(intuition) ? intuition : intuition?.paragraphs) +
-      (mapping?.length ? proseTable({
-        headers: ['直观对象', '数据结构元素', ...(mapping.some(r => r.length > 2) ? ['说明'] : [])],
-        rows: mapping
-      }) : '');
-    if (intuitionBody && !lesson.story?.length) {
-      addDetails(mapping?.length ? '图中各部分与概念的对应关系' : '换个直观角度理解', intuitionBody);
-    }
-
-    const s = p.summary;
-    const boundaryParts = labeledParagraphs([
-      ['容易混淆的地方', s?.pitfalls],
-      ['适用场景', s?.whenToUse],
-      ['需要注意的限制', s?.whenNot],
-      ['实际应用场景', s?.realWorld]
-    ]) + (s?.table ? proseTable(s.table) : '');
-    addDetails('边界条件、易错点与应用场景', boundaryParts);
-
-    // Convert preserved exercises into direct-reading Q&A explanations (zero quiz friction!)
-    if (!lesson.followUps?.length && lesson.exercises?.length) {
-      addDetails('顺着常见疑问再核对一下', convertExercisesToQA(lesson.exercises));
-    }
-
-    return items.length ? '<section class="follow-ups" aria-label="深入展开">' + items.join('') + '</section>' : '';
-  }
-
-  function renderWrapUp(lesson) {
-    const p = lesson.principle || {};
-    const core = p.takeaway || p.summary?.core || '';
-    const relation = p.summary?.relation || '';
-    if (!core && !relation) return '';
-    return '<aside class="lesson-wrapup">' +
-      (core ? '<p>' + formatRich(core) + '</p>' : '') +
-      (relation ? '<p class="wrapup-next">' + formatRich(relation) + '</p>' : '') +
-    '</aside>';
+  function renderDiagramFigure(diagramId, caption, fallbackTitle) {
+    const spec = diagramId && globalThis.DS_DIAGRAM_SPECS?.[diagramId];
+    if (!spec) return '';
+    return '<figure class="principle-figure"><svg class="concept-svg" viewBox="' +
+      escape(spec.viewBox || '0 0 420 240') + '" role="img" aria-label="' +
+      escape(spec.label || fallbackTitle + '示意图') + '">' + spec.svg + '</svg>' +
+      (caption || spec.caption ? '<figcaption>' + formatRich(caption || spec.caption) + '</figcaption>' : '') +
+      '</figure>';
   }
 
   function cleanPinLabel(label) {
@@ -1234,7 +1093,7 @@
     return '<section class="interactive-zone" aria-labelledby="' + lessonId + '-vis">' +
           '<div class="interactive-head">' +
             '<h2 id="' + lessonId + '-vis">' + interactiveTitle + '</h2>' +
-            (lesson.v3 ? '<button class="button secondary" data-act="zoom" type="button">放大演示区</button>' : '') +
+            '<button class="button secondary" data-act="zoom" type="button">放大演示区</button>' +
             '<div class="vis-legend" aria-hidden="true">' +
               '<span><i class="vis-dot blue"></i>当前</span>' +
               '<span><i class="vis-dot orange"></i>修改</span>' +
@@ -1282,7 +1141,7 @@
                   '<p class="lab-error" id="' + lessonId + '-error" role="alert"></p>' +
                 '</form></details>' : '') +
             '</div>' +
-            '<div class="code-pane">' +
+            (lesson.lines.length ? '<div class="code-pane">' +
               '<details class="code-drawer">' +
                 '<summary><span>查看完整 C++17 代码（' + lesson.lines.length + ' 行）</span><span class="code-line-badge"></span></summary>' +
                 '<div class="code-pane-body">' +
@@ -1293,7 +1152,7 @@
                   '</div>' +
                 '</div>' +
               '</details>' +
-            '</div>' +
+            '</div>' : '') +
           '</div>' +
         '</section>';
   }
@@ -1306,63 +1165,7 @@
       renderChapterDirectory();
       return;
     }
-
-    if (lesson.v3) return renderV3Lesson(ch, lesson);
-
-    const catEntry = ch.lessons.find(l => l.id === lesson.id) || {path: [lesson.group], mode: 'algorithm'};
-    const mode = lesson.mode || catEntry.mode || 'algorithm';
-    const pathSegments = getLessonPath(catEntry);
-    const flatIndex = allLessons.findIndex(item => item.chapter === current && item.id === lesson.id);
-    const prevItem = flatIndex > 0 ? allLessons[flatIndex - 1] : null;
-    const nextItem = flatIndex >= 0 && flatIndex < allLessons.length - 1 ? allLessons[flatIndex + 1] : null;
-    const modIndex = buildHierarchy(ch.lessons).children.findIndex(m => m.name === pathSegments[0]);
-
-    const lessonId = escape(lesson.id);
-    const storyGraphs = [];
-    const proseHTML = renderArticleProse(lesson, storyGraphs);
-
-    main.innerHTML = arrowDefsSVG() +
-      '<nav class="breadcrumbs" aria-label="当前位置">' +
-        '<a href="' + root + 'index.html">课程首页</a><span class="sep">/</span>' +
-        '<a href="' + chapterHref(current) + '">第 ' + pad(current) + ' 章 ' + escape(ch.title) + '</a>' +
-        pathSegments.map((seg, i) =>
-          '<span class="sep">/</span>' + (i === 0 && modIndex >= 0
-            ? '<a href="' + chapterHref(current, 'mod-' + modIndex) + '">' + escape(seg) + '</a>'
-            : '<span>' + escape(seg) + '</span>')
-        ).join('') +
-      '</nav>' +
-      '<article class="lesson-article" id="' + lessonId + '">' +
-        '<header class="lesson-header">' +
-          '<h1>' + escape(lesson.title) + '</h1>' +
-          '<p class="lesson-meta-line">' +
-            '<span>课件第 ' + escape(lesson.pages) + ' 页</span>' +
-            '<span class="lesson-tag">' + escape(modeLabels[mode] || '可视化讲解') + '</span>' +
-          '</p>' +
-        '</header>' +
-        proseHTML +
-        labHTML(lesson, mode) +
-        renderFollowUps(lesson) +
-        renderWrapUp(lesson) +
-        '<nav class="lesson-pager" aria-label="知识点翻页">' +
-          (prevItem
-            ? '<a class="pager-card" href="' + lessonHref(prevItem.chapter, prevItem.id) + '">' +
-                '<span class="pager-dir">← 上一节' + (prevItem.chapter !== current ? '（第 ' + pad(prevItem.chapter) + ' 章）' : '') + '</span>' +
-                '<span class="pager-title">' + escape(prevItem.title) + '</span></a>'
-            : '<a class="pager-card" href="' + chapterHref(current) + '"><span class="pager-dir">← 返回</span><span class="pager-title">第 ' + pad(current) + ' 章目录</span></a>') +
-          (nextItem
-            ? '<a class="pager-card is-next" href="' + lessonHref(nextItem.chapter, nextItem.id) + '">' +
-                '<span class="pager-dir">下一节' + (nextItem.chapter !== current ? '（第 ' + pad(nextItem.chapter) + ' 章）' : '') + ' →</span>' +
-                '<span class="pager-title">' + escape(nextItem.title) + '</span></a>'
-            : '<a class="pager-card is-next" href="' + root + 'index.html"><span class="pager-dir">全部章节 →</span><span class="pager-title">回到课程首页</span></a>') +
-        '</nav>' +
-      '</article>' + footer();
-
-    // Draw any canvas panels embedded in inline story blocks
-    els('.story-panel canvas[data-panel]', main).forEach(canvas => {
-      drawGraph(canvas, storyGraphs[Number(canvas.dataset.panel)]);
-    });
-
-    mountLab(by('article.lesson-article', main), lesson);
+    renderV3Lesson(ch, lesson);
   }
 
   function mountLab(article, lesson) {
@@ -1379,8 +1182,8 @@
     const codeBlock = by('.code-block', article);
     const badgeOuter = by('.code-line-badge', article);
     const badgeInner = by('.code-line-badge-inner', article);
-    const pre = by('.code-scroll', codeBlock);
-    const codeLines = els('.code-line', pre);
+    const pre = codeBlock ? by('.code-scroll', codeBlock) : null;
+    const codeLines = pre ? els('.code-line', pre) : [];
     const controlsWrap = by('.lab-controls', article);
     const playbackRow = by('.step-playback', article);
     const previous = by('[data-act="previous"]', article);
@@ -1474,8 +1277,8 @@
       meta.textContent = totalSteps > 0
         ? '步骤 ' + cursor + ' / ' + totalSteps + (lineLabel ? ' · 代码' + lineLabel : '')
         : (lineLabel ? '代码' + lineLabel : '当前状态');
-      badgeOuter.textContent = lineLabel;
-      badgeInner.textContent = lineLabel;
+      if (badgeOuter) badgeOuter.textContent = lineLabel;
+      if (badgeInner) badgeInner.textContent = lineLabel;
       note.textContent = frame.note;
       renderActiveSnippet(lineNumbers);
 
@@ -1500,7 +1303,7 @@
     }
 
     function syncCodeScroll(smooth) {
-      if (!lineNumbers.length || !codeDrawer.open) return;
+      if (!lineNumbers.length || !codeDrawer?.open || !pre) return;
       const targetLine = codeLines[lineNumbers[0] - 1];
       if (!targetLine) return;
       const targetOffset = pre.scrollTop + targetLine.getBoundingClientRect().top - pre.getBoundingClientRect().top;
@@ -1634,9 +1437,9 @@
       apply();
     });
 
-    splitBtn.addEventListener('click', () => {
+    splitBtn?.addEventListener('click', () => {
+      if (!codeDrawer) return;
       const split = workbench.classList.toggle('is-split');
-      if (!lesson.v3) document.body.classList.toggle('wide-reading', split);
       splitBtn.classList.toggle('is-active-pill', split);
       by('span', splitBtn).textContent = split ? '收起并排代码' : '并排对照代码';
       codeDrawer.open = split;
@@ -1644,11 +1447,10 @@
       if (split) syncCodeScroll(false);
     });
 
-    codeDrawer.addEventListener('toggle', () => {
+    codeDrawer?.addEventListener('toggle', () => {
       if (codeDrawer.open) syncCodeScroll(false);
       else if (workbench.classList.contains('is-split')) {
         workbench.classList.remove('is-split');
-        if (!lesson.v3) document.body.classList.remove('wide-reading');
         splitBtn.classList.remove('is-active-pill');
         by('span', splitBtn).textContent = '并排对照代码';
         renderActiveSnippet(lineNumbers);
@@ -1677,7 +1479,7 @@
     });
 
     // Keyboard shortcuts when reading a lesson (ignored in form inputs)
-    (pageType === 'topic' ? workbench : document).addEventListener('keydown', event => {
+    document.addEventListener('keydown', event => {
       const tag = event.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.metaKey || event.ctrlKey || event.altKey) return;
       if (frames.length <= 1) return;
@@ -1687,11 +1489,12 @@
 
     window.addEventListener('pagehide', pause);
     apply(lesson.slider?.step);
-    if (lesson.v3 && lesson.lines.length && lesson.splitDefault && matchMedia('(min-width: 1080px)').matches) splitBtn.click();
+    if (lesson.lines.length && lesson.splitDefault && matchMedia('(min-width: 1080px)').matches) splitBtn.click();
     const zoom = by('[data-act="zoom"]', article);
     if (zoom) {
       const modal = document.createElement('dialog');
       modal.className = 'lab-zoom-modal';
+      modal.setAttribute('closedby', 'any');
       modal.setAttribute('aria-label', '放大演示区');
       modal.innerHTML = '<button class="button secondary" type="button">关闭放大演示区</button>';
       const placeholder = document.createComment('lesson-workbench');
@@ -1703,6 +1506,15 @@
         syncCodeScroll(false);
       });
       by('button', modal).addEventListener('click', () => modal.close());
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        modal.addEventListener('click', event => {
+          if (event.target !== modal) return;
+          const rect = modal.getBoundingClientRect();
+          const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+          if (!inside) modal.close();
+        });
+      }
       modal.addEventListener('close', () => {
         placeholder.after(workbench);
         zoom.focus({preventScroll: true});
@@ -1712,56 +1524,87 @@
     }
   }
 
-  function renderV3LessonBody(lesson, graphs) {
+  function renderV3LessonBody(lesson, graphs, mode) {
     const details = (title, body, open = false) => '<details' + (open ? ' open' : '') +
       '><summary>' + formatRich(title) + '</summary>' + body + '</details>';
     const code = value => '<pre class="v3-code"><code>' + value.split('\n').map(formatCode).join('\n') + '</code></pre>';
     const widgets = [];
+    const widgetDefaultGuides = {
+      'bt-linked-nodes': '点击任意结点，高亮查看它的指针去向与空链域。',
+      'thread-layers': '按顺序切换上方四个视图，观察空指针如何逐步变成线索与标志位。'
+    };
     let hasLab = false;
     const render = block => {
       switch (block.type) {
         case 'heading': return '<h2 class="lesson-section-title">' + formatRich(block.text) + '</h2>';
         case 'prose': return paragraphs(block.text);
+        case 'code': return block.code ? code(block.code) : '';
+        case 'qa': return convertExercisesToQA(block.items);
+        case 'defs': return (block.title ? '<h3 class="v3-subhead">' + formatRich(block.title) + '</h3>' : '') +
+          '<dl class="v3-defs">' + asList(block.items).map(([term, desc]) =>
+            '<div class="v3-def-row"><dt>' + formatRich(term) + '</dt><dd>' +
+            (Array.isArray(desc) ? paragraphs(desc) : formatRich(desc)) + '</dd></div>').join('') + '</dl>';
+        case 'list': return (block.title ? '<h3 class="v3-subhead">' + formatRich(block.title) + '</h3>' : '') +
+          '<ul class="v3-list">' + asList(block.items).map(item => Array.isArray(item)
+            ? '<li><strong>' + formatRich(item[0]) + '：</strong>' + formatRich(item[1]) + '</li>'
+            : '<li>' + formatRich(item) + '</li>').join('') + '</ul>';
+        case 'steps': return (block.title ? '<h3 class="v3-subhead">' + formatRich(block.title) + '</h3>' : '') +
+          '<ol class="v3-steps">' + asList(block.items).map(item => Array.isArray(item)
+            ? '<li><strong>' + formatRich(item[0]) + '：</strong>' + formatRich(item[1]) + '</li>'
+            : '<li>' + formatRich(item) + '</li>').join('') + '</ol>';
         case 'analogy': return '<aside class="v3-analogy">' +
           (block.title ? '<h3>' + formatRich(block.title) + '</h3>' : '') + paragraphs(block.text) +
           (block.mapping?.length ? proseTable({
             headers: block.mapping.some(row => row.length > 2) ? ['生活实例', '数据结构', '说明'] : ['生活实例', '数据结构'],
             rows: block.mapping
           }) : '') + '</aside>';
-        case 'figure': return renderArticleProse({
-          title: lesson.title, principle: {diagram: block.diagram, caption: block.caption}
-        }, graphs);
+        case 'figure': return renderDiagramFigure(block.diagram, block.caption, lesson.title);
         case 'panel': return '<div class="v3-panel">' + panelHTML(block.panel, graphs) + '</div>';
-        case 'widget': return '<figure class="widget-box"><div data-widget-slot="' + (widgets.push(block) - 1) +
-          '"></div>' + (block.caption ? '<figcaption class="widget-caption">' + formatRich(block.caption) +
-          '</figcaption>' : '') + '</figure>';
+        case 'widget': {
+          const slotIndex = widgets.push(block) - 1;
+          const isBottomCaption = block.captionPosition === 'bottom' || block.widget === 'bt-shapes';
+          const guideText = block.guide ?? (isBottomCaption ? '' : (block.caption || widgetDefaultGuides[block.widget] || ''));
+          const bottomCaption = block.guide && block.caption ? block.caption : (isBottomCaption ? block.caption : '');
+          return '<figure class="widget-box">' +
+            (guideText ? '<figcaption class="widget-guide"><span class="widget-guide-label">交互提示</span><span>' +
+              formatRich(guideText) + '</span></figcaption>' : '') +
+            '<div class="widget-stage" data-widget-slot="' + slotIndex + '"></div>' +
+            (bottomCaption ? '<p class="widget-note">' + formatRich(bottomCaption) + '</p>' : '') +
+            '</figure>';
+        }
         case 'formula': return '<section class="v3-formula"><div class="math-display">' + formatMath(block.math) + '</div>' +
           paragraphs(block.meaning) + (block.symbols?.length ? '<ul>' + block.symbols.map(symbol =>
             '<li>' + formatRich(symbol) + '</li>').join('') + '</ul>' : '') + paragraphs(block.condition) +
           paragraphs(block.example) + (block.proof ? details('查看详细推导', paragraphs(block.proof)) : '') + '</section>';
         case 'table': return proseTable(block);
-        case 'codeLayers': return '<section class="v3-code-layers">' + details(block.title || '核心 C++ 代码', code(block.core), true) +
-          (block.explain?.length ? proseTable({headers: ['符号', '含义'], rows: block.explain}) : '') +
-          (block.fullFunc ? details('完整函数实现', code(block.fullFunc)) : '') +
-          (block.fullProgram ? details('完整 C++ 程序', code(block.fullProgram)) : '') +
-          (block.cppBasics ? details('相关 C++ 基础知识', paragraphs(block.cppBasics)) : '') + '</section>';
+        case 'codeLayers': {
+          const autoSplitDesktop = Boolean(lesson.splitDefault && typeof lesson.run === 'function' &&
+            lesson.lines.length > 0 && matchMedia('(min-width: 1080px)').matches);
+          const openCore = !(autoSplitDesktop && String(block.core || '').trim().split('\n').length >= 4);
+          return '<section class="v3-code-layers">' +
+            (block.core ? details(block.title || '核心 C++ 代码', code(block.core), openCore) : '') +
+            (block.explain?.length ? proseTable({headers: ['符号', '含义'], rows: block.explain}) : '') +
+            (block.fullFunc ? details('完整函数实现', code(block.fullFunc)) : '') +
+            (block.fullProgram ? details('完整 C++ 程序', code(block.fullProgram)) : '') +
+            (block.cppBasics ? details(block.notesTitle || '相关 C++ 基础知识', paragraphs(block.cppBasics)) : '') + '</section>';
+        }
         case 'callout': return '<aside class="principle-note' + toneClass(block.tone) + '">' +
           (block.label ? '<b>' + formatRich(block.label) + '</b>' : '') + paragraphs(block.text) + '</aside>';
         case 'details': return details(block.title, asList(block.content).map(item =>
-          typeof item === 'string' ? paragraphs(item) : render(item)).join(''));
+          typeof item === 'string' ? paragraphs(item) : render(item)).join(''), Boolean(block.open));
         case 'complexity': return '<div class="v3-complexity"><dl><div><dt>时间复杂度</dt><dd>' +
           formatRich(block.time) + '</dd></div><div><dt>空间复杂度</dt><dd>' + formatRich(block.space) +
           '</dd></div></dl>' + paragraphs(block.note) + '</div>';
         case 'lab':
           if (hasLab || typeof lesson.run !== 'function') return '';
           hasLab = true;
-          return labHTML(lesson, lesson.mode, block.title);
+          return labHTML(lesson, mode, block.title);
         default: return '';
       }
     };
     const html = (lesson.lead ? '<div class="v3-lead">' + paragraphs(lesson.lead) + '</div>' : '') +
       asList(lesson.blocks).map(render).join('') +
-      (typeof lesson.run === 'function' && !hasLab ? labHTML(lesson, lesson.mode) : '') +
+      (typeof lesson.run === 'function' && !hasLab ? labHTML(lesson, mode) : '') +
       (lesson.summary ? '<aside class="v3-summary">' + paragraphs(lesson.summary) + '</aside>' : '');
     return {html, widgets};
   }
@@ -1774,63 +1617,49 @@
   }
 
   function v3Breadcrumb(ch, path) {
+    const modIndex = path.length ? buildHierarchy(ch.lessons).children.findIndex(m => m.name === path[0]) : -1;
     return '<nav class="breadcrumbs" aria-label="面包屑"><a href="' + root + 'index.html">课程首页</a>' +
       '<span class="sep">/</span><a href="' + chapterHref(current) + '">第 ' + pad(current) + ' 章 ' +
-      escape(ch.title) + '</a>' + path.map((segment, i) => {
-        const slug = ch.topicSlugs?.[path.slice(0, i + 1).join('/')];
-        return '<span class="sep">/</span>' + (slug && slug !== currentTopic
-          ? '<a href="' + topicHref(current, slug) + '">' + escape(segment) + '</a>'
-          : '<span>' + escape(segment) + '</span>');
-      }).join('') + '</nav>';
-  }
-
-  function renderV3Reading(ch, lessons, path, topicTitle) {
-    const graphs = [];
-    const bodies = lessons.map(lesson => renderV3LessonBody(lesson, graphs));
-    const index = allLessons.findIndex(item => item.chapter === current && item.id === lessons[0].id);
-    const adjacent = [allLessons[index - 1], allLessons[index + 1]];
-    const pager = topicTitle ? '' : '<nav class="lesson-pager" aria-label="知识点翻页">' +
-      adjacent.map((item, i) => '<a class="pager-card' + (i ? ' is-next' : '') + '" href="' +
-        (item ? lessonHref(item.chapter, item.id) : chapterHref(current)) + '"><span class="pager-dir">' +
-        (i ? '下一节 →' : '← 上一节') + '</span><span class="pager-title">' +
-        escape(item?.title ?? '返回本章目录') + '</span></a>').join('') + '</nav>';
-    const heading = topicTitle ? 'h2' : 'h1';
-    main.classList.add('v3-reading');
-    main.innerHTML = arrowDefsSVG() + v3Breadcrumb(ch, path) +
-      (topicTitle ? '<header class="v3-topic-head"><h1>' + escape(topicTitle) +
-        '</h1><nav class="topic-jumps" aria-label="节内跳转">' + lessons.map(lesson =>
-          '<a href="#' + escape(lesson.id) + '">' + escape(lesson.title) + '</a>').join('') + '</nav></header>' : '') +
-      lessons.map((lesson, i) => '<article class="v3-lesson' + (i ? ' topic-divider' : '') + '" id="' +
-        escape(lesson.id) + '"><header class="lesson-header"><' + heading + '>' + escape(lesson.title) +
-        '</' + heading + '>' + (lesson.pages ? '<p class="lesson-meta-line">课件第 ' + escape(lesson.pages) +
-          ' 页</p>' : '') + '</header>' + bodies[i].html + '</article>').join('') + pager + footer();
-    els('canvas[data-panel]', main).forEach(canvas => drawGraph(canvas, graphs[Number(canvas.dataset.panel)]));
-    els('.v3-lesson', main).forEach((article, i) => {
-      mountWidgets(article, bodies[i].widgets);
-      if (by('.lesson-workbench', article)) mountLab(article, lessons[i]);
-    });
-    if (topicTitle && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      escape(ch.title) + '</a>' + path.map((segment, i) =>
+        '<span class="sep">/</span>' + (i === 0 && modIndex >= 0
+          ? '<a href="' + chapterHref(current, 'mod-' + modIndex) + '">' + escape(segment) + '</a>'
+          : '<span>' + escape(segment) + '</span>')).join('') + '</nav>';
   }
 
   function renderV3Lesson(ch, lesson) {
     const entry = ch.lessons.find(item => item.id === lesson.id);
-    renderV3Reading(ch, [lesson], entry ? getLessonPath(entry) : []);
-  }
-
-  function renderTopicPage() {
-    const ch = catalog[current - 1];
-    const path = topicPath(buildHierarchy(ch.lessons), ch, currentTopic);
-    if (!path) return renderChapterDirectory();
-    const ids = new Set(ch.lessons.filter(item => path.every((segment, i) =>
-      getLessonPath(item)[i] === segment)).map(item => item.id));
-    const lessons = (D.chapters[current] ?? []).filter(lesson => lesson.v3 && ids.has(lesson.id));
-    if (!lessons.length) return renderChapterDirectory();
-    renderV3Reading(ch, lessons, path, path.at(-1));
+    const path = entry ? getLessonPath(entry) : [];
+    const mode = lesson.mode || entry?.mode || 'algorithm';
+    const graphs = [];
+    const body = renderV3LessonBody(lesson, graphs, mode);
+    const index = allLessons.findIndex(item => item.chapter === current && item.id === lesson.id);
+    const prevItem = index > 0 ? allLessons[index - 1] : null;
+    const nextItem = index >= 0 && index < allLessons.length - 1 ? allLessons[index + 1] : null;
+    const pager = '<nav class="lesson-pager" aria-label="知识点翻页">' +
+      (prevItem
+        ? '<a class="pager-card" href="' + lessonHref(prevItem.chapter, prevItem.id) + '">' +
+            '<span class="pager-dir">← 上一节' + (prevItem.chapter !== current ? '（第 ' + pad(prevItem.chapter) + ' 章）' : '') + '</span>' +
+            '<span class="pager-title">' + escape(prevItem.title) + '</span></a>'
+        : '<a class="pager-card" href="' + chapterHref(current) + '"><span class="pager-dir">← 返回</span><span class="pager-title">第 ' + pad(current) + ' 章目录</span></a>') +
+      (nextItem
+        ? '<a class="pager-card is-next" href="' + lessonHref(nextItem.chapter, nextItem.id) + '">' +
+            '<span class="pager-dir">下一节' + (nextItem.chapter !== current ? '（第 ' + pad(nextItem.chapter) + ' 章）' : '') + ' →</span>' +
+            '<span class="pager-title">' + escape(nextItem.title) + '</span></a>'
+        : '<a class="pager-card is-next" href="' + root + 'index.html"><span class="pager-dir">全部章节 →</span><span class="pager-title">回到课程首页</span></a>') +
+      '</nav>';
+    main.classList.add('v3-reading');
+    main.innerHTML = arrowDefsSVG() + v3Breadcrumb(ch, path) +
+      '<article class="v3-lesson" id="' + escape(lesson.id) + '"><header class="lesson-header"><h1>' +
+      escape(lesson.title) + '</h1>' + (lesson.pages ? '<p class="lesson-meta-line">课件第 ' +
+        escape(lesson.pages) + ' 页</p>' : '') + '</header>' + body.html + '</article>' + pager + footer();
+    els('canvas[data-panel]', main).forEach(canvas => drawGraph(canvas, graphs[Number(canvas.dataset.panel)]));
+    const article = by('.v3-lesson', main);
+    mountWidgets(article, body.widgets);
+    if (by('.lesson-workbench', article)) mountLab(article, lesson);
   }
 
   // Boot
   if (pageType === 'home') renderHome();
-  else if (pageType === 'topic') renderTopicPage();
   else if (pageType === 'lesson') renderLessonPage();
   else renderChapterDirectory();
 })();

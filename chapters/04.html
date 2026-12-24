@@ -8,6 +8,8 @@
 <script>
 (function(){
   var h = location.hash && location.hash.slice(1);
+  var routes = {"array-stack":"array-stack","seqstack-class-def":"seqstack-class-def","seqstack-status-traverse":"seqstack-status-traverse","seqstack-push-top-pop":"seqstack-push-top-pop","seqstack-copy-assign":"seqstack-copy-assign","shared-stacks":"shared-stacks","linked-stack":"linked-stack","linkstack-class-def":"linkstack-class-def","linkstack-status-traverse":"linkstack-status-traverse","linkstack-push-top-pop":"linkstack-push-top-pop","postfix":"postfix","infix-postfix":"infix-postfix","linear-queue":"linear-queue","circular-queue":"circular-queue","seqqueue-class-def":"seqqueue-class-def","seqqueue-status-traverse":"seqqueue-status-traverse","seqqueue-ops":"seqqueue-ops","seqqueue-copy-assign":"seqqueue-copy-assign","linked-queue":"linked-queue","linkqueue-class-def":"linkqueue-class-def","linkqueue-status-traverse":"linkqueue-status-traverse","linkqueue-ops":"linkqueue-ops","linked-queue-variants":"linked-queue-variants","train-siding":"train-siding","recursion-stack":"recursion-stack","hanoi":"hanoi","tail-recursion":"tail-recursion","fibonacci":"fibonacci","explicit-stack":"explicit-stack"};
+  h = Object.hasOwn(routes, h) ? routes[h] : '';
   if (h && /^[a-z0-9-]+$/i.test(h)) {
     location.replace('04/' + h + '.html');
   }
@@ -15,9 +17,9 @@
 </script>
 <script defer src="../assets/lab.js"></script>
 <script defer src="../assets/catalog.js"></script>
-<script defer src="../assets/04.js"></script>
 <script defer src="../assets/diagrams-1.js"></script>
 <script defer src="../assets/diagrams-2.js"></script>
+<script defer src="../assets/04.js"></script>
 <script defer src="../assets/site.js"></script>
 </head>
 <body data-chapter="4" data-page="chapter">

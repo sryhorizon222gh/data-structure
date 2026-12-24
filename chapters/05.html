@@ -8,6 +8,8 @@
 <script>
 (function(){
   var h = location.hash && location.hash.slice(1);
+  var routes = {"string-basics":"string-basics","string-storage":"string-storage","string-symbols":"string-symbols","string-operations":"string-operations","reverse-name":"reverse-name","string-class":"string-class","strclass-class-def":"strclass-class-def","strclass-ctors-dtor":"strclass-ctors-dtor","strclass-assign-access":"strclass-assign-access","strclass-copy-sub":"strclass-copy-sub","strclass-insert-delete":"strclass-insert-delete","strclass-ops":"strclass-ops","brute-force":"brute-force","kmp":"kmp","wildcards":"wildcards","array-address":"array-address","sparse-triples":"sparse-triples","simple-transpose":"simple-transpose","fast-transpose":"fast-transpose","cross-list":"cross-list","generalized-list":"generalized-list","generalized-links":"generalized-links","generalized-recursion":"generalized-recursion","multivariate-polynomial":"multivariate-polynomial"};
+  h = Object.hasOwn(routes, h) ? routes[h] : '';
   if (h && /^[a-z0-9-]+$/i.test(h)) {
     location.replace('05/' + h + '.html');
   }
@@ -15,9 +17,9 @@
 </script>
 <script defer src="../assets/lab.js"></script>
 <script defer src="../assets/catalog.js"></script>
-<script defer src="../assets/05.js"></script>
 <script defer src="../assets/diagrams-1.js"></script>
 <script defer src="../assets/diagrams-2.js"></script>
+<script defer src="../assets/05.js"></script>
 <script defer src="../assets/site.js"></script>
 </head>
 <body data-chapter="5" data-page="chapter">

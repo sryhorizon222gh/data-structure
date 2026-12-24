@@ -24,12 +24,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({
 function scriptTags(ch, prefix) {
   const num = pad(ch.number);
   const diagrams = ['diagrams-1', 'diagrams-2'];
-  const scripts = ch.number === 6
-    ? [...diagrams, 'ch06/legacy-quizzes', 'ch06/shared', 'ch06/widgets',
-      'ch06/01-tree-basics', 'ch06/02-properties', 'ch06/03-storage-ops',
-      'ch06/04-traversal', 'ch06/05-threaded', 'ch06/06-heap', 'ch06/07-huffman',
-      'ch06/08-forest', 'ch06/09-union-find', num]
-    : [num, ...diagrams];
+  const scripts = ch.scripts?.length
+    ? [...diagrams, ...ch.scripts, num]
+    : ch.number === 6
+      ? [...diagrams, 'ch06/legacy-quizzes', 'ch06/shared', 'ch06/widgets',
+        'ch06/01-tree-basics', 'ch06/02-properties', 'ch06/03-storage-ops',
+        'ch06/04-traversal', 'ch06/05-threaded', 'ch06/06-heap', 'ch06/07-huffman',
+        'ch06/08-forest', 'ch06/09-union-find', num]
+      : [...diagrams, num];
   return ['lab', 'catalog', ...scripts, 'site'].map(file =>
     `<script defer src="${prefix}assets/${file}.js"></script>`).join('\n');
 }
@@ -37,6 +39,7 @@ function scriptTags(ch, prefix) {
 function chapterPageHTML(ch) {
   const num = pad(ch.number);
   const title = esc(ch.title);
+  const routes = {...Object.fromEntries(ch.lessons.map(({id}) => [id, id])), ...(ch.legacyRedirects || {})};
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -47,9 +50,9 @@ function chapterPageHTML(ch) {
 <script>
 (function(){
   var h = location.hash && location.hash.slice(1);
-${ch.number === 6 ? `  var routes = ${JSON.stringify({...Object.fromEntries(ch.lessons.map(({id}) => [id, id])), ...ch.legacyRedirects})};
+  var routes = ${JSON.stringify(routes)};
   h = Object.hasOwn(routes, h) ? routes[h] : '';
-` : ''}  if (h && /^[a-z0-9-]+$/i.test(h)) {
+  if (h && /^[a-z0-9-]+$/i.test(h)) {
     location.replace('${num}/' + h + '.html');
   }
 })();
@@ -82,7 +85,7 @@ function lessonPageHTML(ch, lesson) {
 <link rel="stylesheet" href="../../assets/site.css">
 ${scriptTags(ch, '../../')}
 </head>
-<body data-chapter="${ch.number}" ${lesson.topic ? `data-topic="${id}" data-page="topic"` : `data-lesson="${id}" data-page="lesson"`}>
+<body data-chapter="${ch.number}" data-lesson="${id}" data-page="lesson">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-header"></header>
 <div class="backdrop" aria-hidden="true"></div>
@@ -110,25 +113,6 @@ for (const ch of course) {
     expected.add(file);
     fs.writeFileSync(path.join(dir, file), lessonPageHTML(ch, lesson), 'utf8');
     totalLessons++;
-  }
-
-  if (ch.number === 6 || ch.topicPages) {
-    const branches = new Map();
-    for (const lesson of ch.lessons) {
-      const segments = lesson.path ?? (lesson.subgroup ? [lesson.group, lesson.subgroup] : [lesson.group]);
-      segments.forEach((_, i) => {
-        const key = segments.slice(0, i + 1).join('/');
-        branches.set(key, (branches.get(key) ?? 0) + 1);
-      });
-    }
-    for (const [key, count] of branches) {
-      if (count < 2) continue;
-      const slug = ch.topicSlugs?.[key] ??
-        key.split('').map(char => char.charCodeAt(0).toString(16).padStart(4, '0')).join('');
-      const file = `topic-${slug}.html`;
-      expected.add(file);
-      fs.writeFileSync(path.join(dir, file), lessonPageHTML(ch, {id: slug, title: key.split('/').at(-1), topic: true}), 'utf8');
-    }
   }
 
   for (const existing of fs.readdirSync(dir)) {

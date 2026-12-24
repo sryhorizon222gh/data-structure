@@ -8,6 +8,8 @@
 <script>
 (function(){
   var h = location.hash && location.hash.slice(1);
+  var routes = {"linear-list":"linear-list","seq-list":"seq-list","seq-edit":"seq-edit","seqlist-class-def":"seqlist-class-def","seqlist-constructors":"seqlist-constructors","seqlist-destructor":"seqlist-destructor","seqlist-copy-ctor":"seqlist-copy-ctor","seqlist-copy-assign":"seqlist-copy-assign","seqlist-status-clear":"seqlist-status-clear","seqlist-traverse":"seqlist-traverse","seqlist-locate":"seqlist-locate","seqlist-get":"seqlist-get","seqlist-set":"seqlist-set","seqlist-insert-at":"seqlist-insert-at","seqlist-insert-tail":"seqlist-insert-tail","seqlist-delete":"seqlist-delete","singly-list":"singly-list","linked-edit":"linked-edit","linklist-class-def":"linklist-class-def","linklist-ctor-dtor":"linklist-ctor-dtor","linklist-copy-assign":"linklist-copy-assign","linklist-status-traverse":"linklist-status-traverse","linklist-locate":"linklist-locate","linklist-get-set":"linklist-get-set","linklist-insert":"linklist-insert","linklist-delete":"linklist-delete","reverse-list":"reverse-list","circular-list":"circular-list","doubly-linked":"doubly-linked","dbllist-class-def":"dbllist-class-def","dbllist-ctor-dtor":"dbllist-ctor-dtor","dbllist-copy-assign":"dbllist-copy-assign","dbllist-query-traverse":"dbllist-query-traverse","dbllist-get-set":"dbllist-get-set","dbllist-insert-delete":"dbllist-insert-delete","static-list":"static-list","sets-intersection":"sets-intersection","polynomial-add":"polynomial-add"};
+  h = Object.hasOwn(routes, h) ? routes[h] : '';
   if (h && /^[a-z0-9-]+$/i.test(h)) {
     location.replace('03/' + h + '.html');
   }
@@ -15,9 +17,9 @@
 </script>
 <script defer src="../assets/lab.js"></script>
 <script defer src="../assets/catalog.js"></script>
-<script defer src="../assets/03.js"></script>
 <script defer src="../assets/diagrams-1.js"></script>
 <script defer src="../assets/diagrams-2.js"></script>
+<script defer src="../assets/03.js"></script>
 <script defer src="../assets/site.js"></script>
 </head>
 <body data-chapter="3" data-page="chapter">

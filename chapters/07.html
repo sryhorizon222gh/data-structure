@@ -8,6 +8,8 @@
 <script>
 (function(){
   var h = location.hash && location.hash.slice(1);
+  var routes = {"seven-bridges":"seven-bridges","graph-terms":"graph-terms","adjacency-matrix":"adjacency-matrix","adjacency-list":"adjacency-list","adjacency-edit":"adjacency-edit","adjacency-multilist":"adjacency-multilist","orthogonal-graph":"orthogonal-graph","graph-dfs":"graph-dfs","graph-bfs":"graph-bfs","graph-components":"graph-components","mst-cut":"mst-cut","kruskal":"kruskal","prim":"prim","dijkstra":"dijkstra","bellman-ford":"bellman-ford","floyd":"floyd","topological-sort":"topological-sort","critical-path":"critical-path"};
+  h = Object.hasOwn(routes, h) ? routes[h] : '';
   if (h && /^[a-z0-9-]+$/i.test(h)) {
     location.replace('07/' + h + '.html');
   }
@@ -15,9 +17,9 @@
 </script>
 <script defer src="../assets/lab.js"></script>
 <script defer src="../assets/catalog.js"></script>
-<script defer src="../assets/07.js"></script>
 <script defer src="../assets/diagrams-1.js"></script>
 <script defer src="../assets/diagrams-2.js"></script>
+<script defer src="../assets/07.js"></script>
 <script defer src="../assets/site.js"></script>
 </head>
 <body data-chapter="7" data-page="chapter">

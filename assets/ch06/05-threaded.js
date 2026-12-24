@@ -103,7 +103,7 @@
     id: 'ch06-th-tags', title: '线索与标志位', pages: '72–77', mode: 'storage',
     lead: '看到 leftChild 指向另一个结点时，程序需要知道该沿它进入左子树，还是沿它回到中序前驱。',
     blocks: [
-      prose('仅凭指针值无法区分两种用途。每个结点增加两个标志位，分别解释左、右指针域。'),
+      prose('仅凭指针值无法区分两种用途。每个结点增加两个标志位（课件命名为 `leftTag`、`rightTag`，本节简记为 `ltag`、`rtag`），分别解释左、右指针域。'),
       {type: 'table', headers: ['标志位', '0', '1'], rows: [['ltag', '左孩子', '前驱线索'], ['rtag', '右孩子', '后继线索']]},
       layers,
       codeBlock(`template <class ElemType>

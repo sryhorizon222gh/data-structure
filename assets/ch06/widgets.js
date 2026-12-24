@@ -9,6 +9,8 @@
   const pills = (labels, selected) => '<div class="widget-pills">' +
     labels.map((label, i) => button(label, i, selected === i)).join('') + '</div>';
   const caption = value => '<div class="widget-caption" aria-live="polite">' + value + '</div>';
+  const legend = value => '<div class="widget-legend">' + value + '</div>';
+  const subcap = value => '<div class="widget-subcap">' + value + '</div>';
   const svg = (w, h, body, label) => '<svg class="widget-svg" viewBox="0 0 ' + w + ' ' + h +
     '" role="group" aria-label="' + esc(label) + '">' + body + '</svg>';
   const text = (x, y, value, cls = '') => '<text x="' + x + '" y="' + y + '" class="' + cls + '">' + esc(value) + '</text>';
@@ -22,12 +24,12 @@
     return chain;
   }
 
-  function drawTree({labels, children, roots = [0], ranks, sides, tones = {}, interactive = false, extra, overlay, bottomPad = 0}) {
+  function drawTree({labels, children, roots = [0], ranks, sides, tones = {}, interactive = false, extra, overlay, bottomPad = 0, stepWidth = 42, padX = 28}) {
     const positions = [];
     const edges = [];
     let depthMax = 0, column = 0;
-    const width = Math.max(250, (ranks?.length ?? labels.length) * 42 + 35);
-    const xAt = i => 28 + i * (width - 56) / Math.max(1, (ranks?.length ?? labels.length) - 1);
+    const width = Math.max(250, (ranks?.length ?? labels.length) * stepWidth + padX * 2 - 21);
+    const xAt = i => padX + i * (width - padX * 2) / Math.max(1, (ranks?.length ?? labels.length) - 1);
     function visit(id, depth) {
       const branch = children[id] ?? [];
       depthMax = Math.max(depthMax, depth);
@@ -279,8 +281,11 @@
     let selected = 0;
     const id = 'widget-pointer-' + ++arrowSequence;
     const fields = tri ? ['parent','left','data','right'] : ['left','data','right'];
-    const fieldWidth = 36, boxWidth = fields.length * fieldWidth;
-    const positions = [[290,32],[134,118],[446,118],[58,204],[225,204],null,[505,204],null,null,[147,287]];
+    const fieldWidth = tri ? 34 : 36, boxWidth = fields.length * fieldWidth;
+    const svgW = tri ? 660 : 590, svgH = tri ? 345 : 335;
+    const positions = tri
+      ? [[330,32],[165,118],[495,118],[78,206],[268,206],null,[572,206],null,null,[198,294]]
+      : [[290,32],[134,118],[446,118],[58,204],[225,204],null,[505,204],null,null,[147,287]];
     const value = (node,field) => node[field === 'parent' ? 'p' : field === 'left' ? 'l' : 'r'];
     const describe = j => sample[j]?.v ?? 'nullptr';
     mount(container, () => {
@@ -296,7 +301,8 @@
           if (!isData && !empty) {
             const [u,v] = positions[to];
             const up = field === 'parent';
-            links.push(curve(mid,up ? y : y+29,u,up ? v+30 : v,up ? 24 : 0,
+            const bend = up ? (mid < u ? -20 : 20) : 0;
+            links.push(curve(mid,up ? y : y+29,u,up ? v+30 : v,bend,
               i === selected ? (up ? 'orange' : 'blue') : 'gray',id));
           }
           return '<rect class="' + (empty ? 'widget-null' : '') + '" x="' + (x+j*fieldWidth) + '" y="' + y +
@@ -306,8 +312,8 @@
           target(i,node.v) + '>' + parts + '</g>');
       });
       const node = sample[selected];
-      return caption(fields.join(' | ') + ' · ^ 表示 nullptr') +
-        svg(590,335,arrowDefs(id)+links.join('')+boxes.join(''),'链式存储与指针') +
+      return legend(fields.join(' | ') + ' · ^ 表示 nullptr') +
+        svg(svgW,svgH,arrowDefs(id)+links.join('')+boxes.join(''),'链式存储与指针') +
         caption('结点 ' + node.v + '：' + fields.filter(field => field !== 'data').map(field =>
           field + ' = ' + describe(value(node,field))).join('，') + '。左右域共有 ' +
           (binaryView.ranks.length+1) + ' 个空指针' + (tri ? '，根的 parent 域另外为空' : '') + '。');
@@ -326,7 +332,7 @@
       '标志位 0 表示孩子指针，1 表示线索。'
     ];
     mount(container, () => pills(['普通二叉树','显示空指针','显示线索','显示标志位'],layer) +
-      drawTree({...binaryView, bottomPad: layer === 3 ? 28 : layer >= 1 ? 16 : 0, extra(positions) {
+      drawTree({...binaryView, stepWidth: 54, padX: 42, bottomPad: layer === 3 ? 28 : layer >= 1 ? 16 : 0, extra(positions) {
         if (!layer) return '';
         return arrowDefs(id) + fields.map((node,i) => {
           if (!node) return '';
@@ -336,10 +342,14 @@
             if (child >= 0) return '';
             if (layer >= 2 && to >= 0) {
               const [u,v] = positions[to];
-              return curve(x+dir*13,y+11,u-dir*12,v+12,dir*32,'thread ' + tone,id);
+              return curve(x+dir*17,y-4,u-dir*17,v-2,-dir*8,'thread ' + tone,id);
             }
-            return '<rect class="widget-null" x="' + (x+dir*19-7) + '" y="' + (y+21) +
-              '" width="14" height="15" rx="2"/>' + text(x+dir*19,y+28,'^','widget-small');
+            const bx = layer === 3 ? x + dir*26 - 6 : x + dir*19 - 7;
+            const by = layer === 3 ? y - 7 : y + 21;
+            const bw = layer === 3 ? 12 : 14;
+            const bh = layer === 3 ? 14 : 15;
+            return '<rect class="widget-null" x="' + bx + '" y="' + by +
+              '" width="' + bw + '" height="' + bh + '" rx="2"/>' + text(bx + bw/2, by + bh/2, '^', 'widget-small');
           }).join('');
         }).join('');
       }, overlay(positions) {
@@ -347,8 +357,8 @@
         return fields.map((node,i) => {
           if (!node) return '';
           const [x,y] = positions[i];
-          return '<rect x="' + (x-18) + '" y="' + (y+20) + '" width="36" height="15" rx="4" fill="#ffffff" stroke="#b7c6bc" stroke-width="1"/>' +
-            text(x,y+28,Number(node.lt) + ' | ' + Number(node.rt),'widget-small');
+          return '<rect x="' + (x-16) + '" y="' + (y+20) + '" width="32" height="14" rx="4" fill="#ffffff" stroke="#b7c6bc" stroke-width="1"/>' +
+            text(x,y+27,Number(node.lt) + ' | ' + Number(node.rt),'widget-small');
         }).join('');
       }}) + caption(descriptions[layer] + ' 中序：' + binaryView.ranks.map(i => sample[i].v).join(' → ')),
       ({choice}) => { layer = Number(choice); });
@@ -449,7 +459,7 @@
       const roots = p.flatMap((value,i) => value < 0 ? [i] : []);
       const h = Math.max(...p.map((_,i) => ancestors(children,i).length)) + 1;
       return drawTree({labels:p.map((_,i) => i),children,roots,tones:Object.fromEntries(highlight.map(i => [i,'blue']))}) +
-        caption('高度 ' + h + ' · parent[] = [' + p.join(', ') + ']');
+        subcap('高度 ' + h + ' · parent[] = [' + p.join(', ') + ']');
     }
     const labels = mode === 'compress' ? ['压缩前','压缩后'] :
       ['初始',...merges.map(([a,b]) => 'Union(' + a + ',' + b + ')')];

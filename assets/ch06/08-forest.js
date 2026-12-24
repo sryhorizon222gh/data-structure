@@ -169,10 +169,33 @@
     return t.frames;
   }
 
-  const convertCode = `// 从原树识别每一组孩子。 // @start
-// 连接每组的相邻兄弟。 // @peer
-// 每个结点只保留到首孩子的父子边。 // @first
-// 整理为二叉树：首孩子在左，兄弟在右。 // @turn`;
+  const treeConvertCode = `CSNode* treeToBinary(const vector<vector<int>>& children, int root) { // @start
+  vector<CSNode*> node(children.size());
+  for (int i = 0; i < int(children.size()); ++i) {
+    const auto& group = children[i];
+    for (size_t k = 0; k + 1 < group.size(); ++k)
+      node[group[k]]->nextSibling = node[group[k + 1]]; // @peer
+    if (!group.empty())
+      node[i]->firstChild = node[group[0]]; // @first
+  }
+  // 整理为二叉树：firstChild 作左孩子，nextSibling 作右孩子 // @turn
+  return root < 0 ? nullptr : node[root]; // @done
+}`;
+  const forestConvertCode = `CSNode* forestToBinary(const vector<vector<int>>& children,
+                       const vector<int>& roots) { // @start
+  vector<CSNode*> node(children.size());
+  for (int i = 0; i < int(children.size()); ++i) {
+    const auto& group = children[i];
+    for (size_t k = 0; k + 1 < group.size(); ++k)
+      node[group[k]]->nextSibling = node[group[k + 1]]; // @peer
+    if (!group.empty())
+      node[i]->firstChild = node[group[0]]; // @first
+  }
+  // 各棵树先整理为根无右孩子的二叉树 // @turn
+  for (size_t k = 0; k + 1 < roots.size(); ++k)
+    node[roots[k]]->nextSibling = node[roots[k + 1]]; // @join
+  return roots.empty() ? nullptr : node[roots[0]]; // @done
+}`;
   const restoreCode = `// 沿根的右链识别原结构的各个根。 // @start
 for (auto p = root; p; p = p->right) // @root
     roots.push_back(p);
@@ -188,14 +211,14 @@ void restoreChildren(Node* p) {
   addLab({
     id: 'ch06-tree-to-bt', title: '树转换为二叉树', pages: '146–150', mode: 'pointer',
     lead: '① 相邻兄弟加线。② 每个结点只保留与第一个孩子的连线。③ 顺时针轻转，整理成二叉树。',
-    code: convertCode + '\n// 得到唯一的二叉树。 // @done',
+    code: treeConvertCode,
     summary: '左指针指第一个孩子，右指针指下一个兄弟。单棵树转换后的根一定没有右孩子。'
   }, tree, f => convert(f, false));
 
   addLab({
     id: 'ch06-forest-to-bt', title: '森林转换为二叉树', pages: '151–153', mode: 'pointer',
     lead: '先把每棵树转成根无右孩子的二叉树。再把后一棵树的根挂作前一棵树根的右孩子。',
-    code: convertCode + '\n// 沿右指针串起各棵树的根。 // @join\n// 转换完成。 // @done',
+    code: forestConvertCode,
     summary: '左子树表示首树根的子树森林，右子树表示其余树。示例的根右链是 A → E → G。'
   }, forest, f => convert(f, true));
 

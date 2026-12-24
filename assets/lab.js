@@ -50,13 +50,145 @@
     return {...content, v3: true, fields, ...(code == null ? {lines: [], marks: {}} : compileCode(code))};
   }
 
+  const toList = value => Array.isArray(value) ? value : value == null || value === '' ? [] : [value];
+
+  function legacyToV3Blocks(principle, cleanCode, extra) {
+    const p = principle && !Array.isArray(principle) ? principle : {};
+    const blocks = [];
+    const story = extra?.story;
+
+    if (Array.isArray(story) && story.length) {
+      for (const step of story) {
+        if (step.kind === 'branch') {
+          const content = [];
+          if (step.answer) content.push({type: 'prose', text: step.answer});
+          if (step.code) content.push({type: 'code', code: step.code.trim()});
+          if (step.panel) content.push({type: 'panel', panel: step.panel});
+          if (content.length) blocks.push({type: 'details', title: step.question, content});
+          continue;
+        }
+        if (step.heading) blocks.push({type: 'heading', text: step.heading});
+        if (step.prose) blocks.push({type: 'prose', text: step.prose});
+        if (step.code) blocks.push({type: 'code', code: step.code.trim()});
+        if (step.panel) blocks.push({type: 'panel', panel: step.panel});
+        if (step.note) blocks.push({type: 'callout', tone: step.noteTone || 'blue', text: step.note});
+      }
+    } else {
+      if (Array.isArray(principle)) {
+        blocks.push({type: 'prose', text: principle});
+      } else {
+        if (p.points) blocks.push({type: 'prose', text: p.points});
+        if (p.diagram) blocks.push({type: 'figure', diagram: p.diagram, caption: p.caption});
+        if (p.intuition) {
+          const isObj = typeof p.intuition === 'object' && !Array.isArray(p.intuition);
+          const textParts = [
+            ...toList(isObj ? p.intuition.paragraphs : p.intuition),
+            ...toList(isObj ? p.intuition.boundary : null)
+          ];
+          const mapping = isObj ? p.intuition.mapping : undefined;
+          if (textParts.length || mapping?.length) {
+            blocks.push({
+              type: 'analogy',
+              title: mapping?.length ? '直观类比与概念对照' : '直观理解',
+              text: textParts,
+              ...(mapping?.length ? {mapping} : {})
+            });
+          }
+        }
+        const formalParas = typeof p.formal === 'string' || Array.isArray(p.formal)
+          ? p.formal : p.formal?.paragraphs;
+        if (formalParas) blocks.push({type: 'prose', text: formalParas});
+      }
+    }
+
+    for (const f of (p.formal?.formulas ?? [])) {
+      blocks.push({
+        type: 'formula',
+        math: f.expr,
+        meaning: f.purpose,
+        symbols: f.symbols ? toList(f.symbols) : undefined,
+        example: f.example,
+        proof: f.why
+      });
+    }
+    if (p.formal?.table) blocks.push({type: 'table', ...p.formal.table});
+    if (p.pitfall) blocks.push({type: 'callout', tone: 'next', label: '注意', text: p.pitfall});
+
+    const cg = p.codeGuide;
+    const cgObj = cg && typeof cg === 'object' && !Array.isArray(cg) ? cg : null;
+    const cgNotes = [
+      ...toList(cgObj ? cgObj.paragraphs : cg),
+      ...toList(cgObj?.decisions)
+    ];
+    if (cleanCode || cgObj?.vars?.length || cgNotes.length) {
+      blocks.push({
+        type: 'codeLayers',
+        title: '核心 C++ 代码',
+        core: cleanCode,
+        ...(cgObj?.vars?.length ? {explain: cgObj.vars} : {}),
+        ...(cgNotes.length ? {cppBasics: cgNotes, notesTitle: '设计思路与实现要点'} : {})
+      });
+    }
+
+    blocks.push({type: 'lab'});
+
+    for (const f of (extra?.followUps ?? [])) {
+      blocks.push({type: 'details', title: f.question, content: [{type: 'prose', text: f.answer}]});
+    }
+    for (const sec of (p.extra ?? [])) {
+      blocks.push({type: 'details', title: sec.title, open: Boolean(sec.open), content: [{type: 'prose', text: sec.points}]});
+    }
+    if (!(Array.isArray(story) && story.length) && p.walkthrough) {
+      blocks.push({
+        type: 'details',
+        title: p.detailTitle || '结合示例逐步走一遍',
+        content: [{type: 'prose', text: p.walkthrough}]
+      });
+    }
+
+    const s = p.summary;
+    if (s) {
+      const defItems = [
+        ['适用场景', s.whenToUse],
+        ['需要注意的限制', s.whenNot],
+        ['容易混淆的地方', s.pitfalls],
+        ['实际应用场景', s.realWorld]
+      ].filter(([, val]) => val != null && val !== '' && (!Array.isArray(val) || val.length));
+      const detailContent = [];
+      if (defItems.length) detailContent.push({type: 'defs', items: defItems});
+      if (s.table) detailContent.push({type: 'table', ...s.table});
+      if (detailContent.length) {
+        blocks.push({type: 'details', title: '适用场景、易错点与实际应用', content: detailContent});
+      }
+    }
+
+    if (!extra?.followUps?.length && extra?.exercises?.length) {
+      blocks.push({type: 'details', title: '常见疑问与结论核对', content: [{type: 'qa', items: extra.exercises}]});
+    }
+
+    const leadParts = [...toList(p.problem), ...toList(p.hook)];
+    const summaryParts = [...toList(p.takeaway || p.summary?.core), ...toList(p.summary?.relation)];
+    return {
+      lead: leadParts.length > 1 ? leadParts : (leadParts[0] || ''),
+      blocks,
+      summary: summaryParts.length > 1 ? summaryParts : (summaryParts[0] || '')
+    };
+  }
+
   function lesson(id, group, title, pages, principle, code, fields, run, hint = '', extra = null) {
     const {lines, marks} = compileCode(code);
-    const result = {id, group, title, pages, principle, lines, marks, fields, run, hint};
+    const cleanCode = lines.join('\n');
+    const {lead, blocks, summary} = legacyToV3Blocks(principle, cleanCode, extra);
+    const result = {
+      id, group, title, pages,
+      v3: true,
+      lead, blocks, summary,
+      lines, marks, fields, run, hint,
+      splitDefault: lines.length > 0 && typeof run === 'function'
+    };
     if (extra) {
       if (extra.exercises !== undefined) result.exercises = extra.exercises;
       if (extra.presets !== undefined) result.presets = extra.presets;
-      if (extra.story !== undefined) result.story = extra.story;
       if (extra.keyLines !== undefined) result.keyLines = extra.keyLines;
       if (extra.mode !== undefined) result.mode = extra.mode;
       if (extra.slider !== undefined) result.slider = extra.slider;
@@ -174,8 +306,14 @@
   ];
   globalThis.DS = {
     InputError, require: requireInput, split, words, text, ascii, list, int, pick, read,
-    lesson, v3Lesson, ch06: {}, widgets: {}, trace, row, ring, table, nodes, callstack, compare, align, mem, curve, nest, treeSvg,
+    lesson, v3Lesson, ch: {}, ch06: {}, widgets: {}, trace, row, ring, table, nodes, callstack, compare, align, mem, curve, nest, treeSvg,
     facts, graph, graphData, matrix, cppHeaders, chapters: {}
   };
-  globalThis.DS.ch06Add = obj => { globalThis.DS.ch06[obj.id] = obj; return obj; };
+  globalThis.DS.chAdd = (chapter, obj) => {
+    const bucket = (globalThis.DS.ch[chapter] ??= {});
+    bucket[obj.id] = obj;
+    if (chapter === 6) globalThis.DS.ch06[obj.id] = obj;
+    return obj;
+  };
+  globalThis.DS.ch06Add = obj => globalThis.DS.chAdd(6, obj);
 })();

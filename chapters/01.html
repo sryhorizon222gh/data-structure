@@ -8,6 +8,8 @@
 <script>
 (function(){
   var h = location.hash && location.hash.slice(1);
+  var routes = {"algorithm-program":"algorithm-program","data-elements":"data-elements","logical-structures":"logical-structures","storage-layout":"storage-layout","index-hash":"index-hash","frequency":"frequency","growth-order":"growth-order","best-worst-average":"best-worst-average","count-loops":"count-loops","space-complexity":"space-complexity"};
+  h = Object.hasOwn(routes, h) ? routes[h] : '';
   if (h && /^[a-z0-9-]+$/i.test(h)) {
     location.replace('01/' + h + '.html');
   }
@@ -15,9 +17,9 @@
 </script>
 <script defer src="../assets/lab.js"></script>
 <script defer src="../assets/catalog.js"></script>
-<script defer src="../assets/01.js"></script>
 <script defer src="../assets/diagrams-1.js"></script>
 <script defer src="../assets/diagrams-2.js"></script>
+<script defer src="../assets/01.js"></script>
 <script defer src="../assets/site.js"></script>
 </head>
 <body data-chapter="1" data-page="chapter">

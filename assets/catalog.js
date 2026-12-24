@@ -15,7 +15,7 @@ globalThis.COURSE = [
         "group": "算法与数据结构",
         "pages": "3",
         "path": [
-          "数据结构基础",
+          "1.1 数据结构基础",
           "概念与逻辑结构"
         ],
         "mode": "concept"
@@ -26,7 +26,7 @@ globalThis.COURSE = [
         "group": "基本概念",
         "pages": "4–7",
         "path": [
-          "数据结构基础",
+          "1.1 数据结构基础",
           "概念与逻辑结构"
         ],
         "mode": "concept"
@@ -37,7 +37,7 @@ globalThis.COURSE = [
         "group": "基本概念",
         "pages": "8–14",
         "path": [
-          "数据结构基础",
+          "1.1 数据结构基础",
           "概念与逻辑结构"
         ],
         "mode": "concept"
@@ -48,7 +48,7 @@ globalThis.COURSE = [
         "group": "存储方式",
         "pages": "15–17",
         "path": [
-          "数据结构基础",
+          "1.1 数据结构基础",
           "物理存储方式"
         ],
         "mode": "pointer"
@@ -59,7 +59,7 @@ globalThis.COURSE = [
         "group": "存储方式",
         "pages": "18–20",
         "path": [
-          "数据结构基础",
+          "1.1 数据结构基础",
           "物理存储方式"
         ],
         "mode": "algorithm"
@@ -70,7 +70,7 @@ globalThis.COURSE = [
         "group": "性能与复杂度",
         "pages": "21–23",
         "path": [
-          "算法效率与复杂度",
+          "1.2 算法效率与复杂度",
           "语句频度与增长量级"
         ],
         "mode": "formula"
@@ -81,7 +81,7 @@ globalThis.COURSE = [
         "group": "性能与复杂度",
         "pages": "24–31",
         "path": [
-          "算法效率与复杂度",
+          "1.2 算法效率与复杂度",
           "语句频度与增长量级"
         ],
         "mode": "formula"
@@ -92,7 +92,7 @@ globalThis.COURSE = [
         "group": "性能与复杂度",
         "pages": "32–34",
         "path": [
-          "算法效率与复杂度",
+          "1.2 算法效率与复杂度",
           "情况分析与空间复杂度"
         ],
         "mode": "algorithm"
@@ -103,7 +103,7 @@ globalThis.COURSE = [
         "group": "性能与复杂度",
         "pages": "35–37",
         "path": [
-          "算法效率与复杂度",
+          "1.2 算法效率与复杂度",
           "情况分析与空间复杂度"
         ],
         "mode": "formula"
@@ -114,7 +114,7 @@ globalThis.COURSE = [
         "group": "性能与复杂度",
         "pages": "38",
         "path": [
-          "算法效率与复杂度",
+          "1.2 算法效率与复杂度",
           "情况分析与空间复杂度"
         ],
         "mode": "concept"
@@ -136,7 +136,7 @@ globalThis.COURSE = [
         "group": "C++ 基础",
         "pages": "3–5",
         "path": [
-          "C++ 语言基础",
+          "2.1 C++ 语言基础",
           "程序结构、类型与流"
         ],
         "mode": "concept"
@@ -147,7 +147,7 @@ globalThis.COURSE = [
         "group": "C++ 基础",
         "pages": "6–10",
         "path": [
-          "C++ 语言基础",
+          "2.1 C++ 语言基础",
           "程序结构、类型与流"
         ],
         "mode": "concept"
@@ -158,7 +158,7 @@ globalThis.COURSE = [
         "group": "C++ 基础",
         "pages": "11–14",
         "path": [
-          "C++ 语言基础",
+          "2.1 C++ 语言基础",
           "程序结构、类型与流"
         ],
         "mode": "concept"
@@ -169,7 +169,7 @@ globalThis.COURSE = [
         "group": "C++ 基础",
         "pages": "15–22",
         "path": [
-          "C++ 语言基础",
+          "2.1 C++ 语言基础",
           "函数传参、动态内存与复合类型"
         ],
         "mode": "pointer"
@@ -180,7 +180,7 @@ globalThis.COURSE = [
         "group": "C++ 基础",
         "pages": "23",
         "path": [
-          "C++ 语言基础",
+          "2.1 C++ 语言基础",
           "函数传参、动态内存与复合类型"
         ],
         "mode": "pointer"
@@ -191,7 +191,7 @@ globalThis.COURSE = [
         "group": "C++ 基础",
         "pages": "24–28",
         "path": [
-          "C++ 语言基础",
+          "2.1 C++ 语言基础",
           "函数传参、动态内存与复合类型"
         ],
         "mode": "concept"
@@ -202,7 +202,7 @@ globalThis.COURSE = [
         "group": "类与对象",
         "pages": "29–36",
         "path": [
-          "面向对象基础",
+          "2.2 面向对象基础",
           "类、封装与构造析构"
         ],
         "mode": "concept"
@@ -213,7 +213,7 @@ globalThis.COURSE = [
         "group": "类与对象",
         "pages": "37–40",
         "path": [
-          "面向对象基础",
+          "2.2 面向对象基础",
           "类、封装与构造析构"
         ],
         "mode": "algorithm"
@@ -224,7 +224,7 @@ globalThis.COURSE = [
         "group": "类与对象",
         "pages": "41–43",
         "path": [
-          "面向对象基础",
+          "2.2 面向对象基础",
           "友元与 this 指针"
         ],
         "mode": "concept"
@@ -235,7 +235,7 @@ globalThis.COURSE = [
         "group": "类与对象",
         "pages": "47–49",
         "path": [
-          "面向对象基础",
+          "2.2 面向对象基础",
           "友元与 this 指针"
         ],
         "mode": "pointer"
@@ -246,7 +246,7 @@ globalThis.COURSE = [
         "group": "继承与多态",
         "pages": "44–46",
         "path": [
-          "继承、多态与泛型",
+          "2.3 继承、多态与泛型",
           "派生、虚函数与类模板"
         ],
         "mode": "concept"
@@ -257,7 +257,7 @@ globalThis.COURSE = [
         "group": "继承与多态",
         "pages": "50–53",
         "path": [
-          "继承、多态与泛型",
+          "2.3 继承、多态与泛型",
           "派生、虚函数与类模板"
         ],
         "mode": "algorithm"
@@ -268,7 +268,7 @@ globalThis.COURSE = [
         "group": "继承与多态",
         "pages": "54–57",
         "path": [
-          "继承、多态与泛型",
+          "2.3 继承、多态与泛型",
           "派生、虚函数与类模板"
         ],
         "mode": "concept"
@@ -290,7 +290,7 @@ globalThis.COURSE = [
         "group": "线性表的定义",
         "pages": "3–5",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "顺序表原理与移位代价"
         ],
         "mode": "concept"
@@ -301,7 +301,7 @@ globalThis.COURSE = [
         "group": "顺序表",
         "pages": "6–17、21",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "顺序表原理与移位代价"
         ],
         "mode": "concept"
@@ -312,7 +312,7 @@ globalThis.COURSE = [
         "group": "顺序表",
         "pages": "18–20、22–25",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "顺序表原理与移位代价"
         ],
         "mode": "algorithm"
@@ -324,7 +324,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "7–9",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "结构与内存管理"
         ],
@@ -337,7 +337,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "8、10–11",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "结构与内存管理"
         ],
@@ -350,7 +350,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "8、12",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "结构与内存管理"
         ],
@@ -363,7 +363,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "9",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "结构与内存管理"
         ],
@@ -376,7 +376,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "9",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "结构与内存管理"
         ],
@@ -389,7 +389,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "8、13、21",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "查询、遍历与修改"
         ],
@@ -402,7 +402,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "8、14",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "查询、遍历与修改"
         ],
@@ -415,7 +415,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "8、15",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "查询、遍历与修改"
         ],
@@ -428,7 +428,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "9、16",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "查询、遍历与修改"
         ],
@@ -441,7 +441,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "9、17",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "查询、遍历与修改"
         ],
@@ -454,7 +454,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "9、19",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "插入与删除操作"
         ],
@@ -467,7 +467,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "9、20",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "插入与删除操作"
         ],
@@ -480,7 +480,7 @@ globalThis.COURSE = [
         "subgroup": "SeqList 类定义与全套实现",
         "pages": "9、18",
         "path": [
-          "线性表与顺序存储",
+          "3.1 线性表与顺序存储",
           "SeqList 类模板实现",
           "插入与删除操作"
         ],
@@ -492,7 +492,7 @@ globalThis.COURSE = [
         "group": "链式表示",
         "pages": "26–30、35–48",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "单链表原理与改链"
         ],
         "mode": "pointer"
@@ -503,7 +503,7 @@ globalThis.COURSE = [
         "group": "链式表示",
         "pages": "31–34、49–51",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "单链表原理与改链"
         ],
         "mode": "pointer"
@@ -515,7 +515,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "35–40",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "结构与生命周期"
         ],
@@ -528,7 +528,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "36–37、41–44",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "结构与生命周期"
         ],
@@ -541,7 +541,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "40",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "结构与生命周期"
         ],
@@ -554,7 +554,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "39、45",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "遍历与查找读写"
         ],
@@ -567,7 +567,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "39、46",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "遍历与查找读写"
         ],
@@ -580,7 +580,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "40、47–48",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "遍历与查找读写"
         ],
@@ -593,7 +593,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "40、50–51",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "插入与删除实现"
         ],
@@ -606,7 +606,7 @@ globalThis.COURSE = [
         "subgroup": "LinkList 单链表类定义与全套实现",
         "pages": "40、49",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "LinkList 类模板实现",
           "插入与删除实现"
         ],
@@ -618,7 +618,7 @@ globalThis.COURSE = [
         "group": "链式表示",
         "pages": "52–55",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "逆置、循环与双向链表"
         ],
         "mode": "pointer"
@@ -629,7 +629,7 @@ globalThis.COURSE = [
         "group": "链式表示",
         "pages": "56–57",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "逆置、循环与双向链表"
         ],
         "mode": "pointer"
@@ -640,7 +640,7 @@ globalThis.COURSE = [
         "group": "链式表示",
         "pages": "58–75",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "逆置、循环与双向链表"
         ],
         "mode": "pointer"
@@ -652,7 +652,7 @@ globalThis.COURSE = [
         "subgroup": "DblLinkList 双向循环链表类定义与全套实现",
         "pages": "59–64",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "DblLinkList 类模板实现",
           "结构与生命周期"
         ],
@@ -665,7 +665,7 @@ globalThis.COURSE = [
         "subgroup": "DblLinkList 双向循环链表类定义与全套实现",
         "pages": "60–61、65–68",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "DblLinkList 类模板实现",
           "结构与生命周期"
         ],
@@ -678,7 +678,7 @@ globalThis.COURSE = [
         "subgroup": "DblLinkList 双向循环链表类定义与全套实现",
         "pages": "64",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "DblLinkList 类模板实现",
           "结构与生命周期"
         ],
@@ -691,7 +691,7 @@ globalThis.COURSE = [
         "subgroup": "DblLinkList 双向循环链表类定义与全套实现",
         "pages": "63、69–70",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "DblLinkList 类模板实现",
           "遍历、读写与插删"
         ],
@@ -704,7 +704,7 @@ globalThis.COURSE = [
         "subgroup": "DblLinkList 双向循环链表类定义与全套实现",
         "pages": "64、71–72",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "DblLinkList 类模板实现",
           "遍历、读写与插删"
         ],
@@ -717,7 +717,7 @@ globalThis.COURSE = [
         "subgroup": "DblLinkList 双向循环链表类定义与全套实现",
         "pages": "64、73–75",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "DblLinkList 类模板实现",
           "遍历、读写与插删"
         ],
@@ -729,7 +729,7 @@ globalThis.COURSE = [
         "group": "链式表示",
         "pages": "76–79",
         "path": [
-          "链式存储结构",
+          "3.2 链式存储结构",
           "数组模拟链表（静态链表）"
         ],
         "mode": "pointer"
@@ -740,7 +740,7 @@ globalThis.COURSE = [
         "group": "线性表的应用",
         "pages": "80–81",
         "path": [
-          "线性表的典型应用",
+          "3.3 线性表的典型应用",
           "集合交与一元多项式"
         ],
         "mode": "algorithm"
@@ -751,7 +751,7 @@ globalThis.COURSE = [
         "group": "线性表的应用",
         "pages": "82–92",
         "path": [
-          "线性表的典型应用",
+          "3.3 线性表的典型应用",
           "集合交与一元多项式"
         ],
         "mode": "algorithm"
@@ -773,7 +773,7 @@ globalThis.COURSE = [
         "group": "栈",
         "pages": "4–22、53",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "顺序栈与 SeqStack",
           "顺序栈原理"
         ],
@@ -786,7 +786,7 @@ globalThis.COURSE = [
         "subgroup": "SeqStack 顺序栈类定义与全套实现",
         "pages": "11、13–15",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "顺序栈与 SeqStack",
           "SeqStack 类模板实现"
         ],
@@ -799,7 +799,7 @@ globalThis.COURSE = [
         "subgroup": "SeqStack 顺序栈类定义与全套实现",
         "pages": "16–18、22",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "顺序栈与 SeqStack",
           "SeqStack 类模板实现"
         ],
@@ -812,7 +812,7 @@ globalThis.COURSE = [
         "subgroup": "SeqStack 顺序栈类定义与全套实现",
         "pages": "19–21",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "顺序栈与 SeqStack",
           "SeqStack 类模板实现"
         ],
@@ -825,7 +825,7 @@ globalThis.COURSE = [
         "subgroup": "SeqStack 顺序栈类定义与全套实现",
         "pages": "13",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "顺序栈与 SeqStack",
           "SeqStack 类模板实现"
         ],
@@ -837,7 +837,7 @@ globalThis.COURSE = [
         "group": "栈",
         "pages": "23–25",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "共享栈与链栈",
           "双栈与链栈原理"
         ],
@@ -849,7 +849,7 @@ globalThis.COURSE = [
         "group": "栈",
         "pages": "26–38",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "共享栈与链栈",
           "双栈与链栈原理"
         ],
@@ -862,7 +862,7 @@ globalThis.COURSE = [
         "subgroup": "LinkStack 链栈类定义与全套实现",
         "pages": "28–31、34",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "共享栈与链栈",
           "LinkStack 类模板实现"
         ],
@@ -875,7 +875,7 @@ globalThis.COURSE = [
         "subgroup": "LinkStack 链栈类定义与全套实现",
         "pages": "32–33、38",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "共享栈与链栈",
           "LinkStack 类模板实现"
         ],
@@ -888,7 +888,7 @@ globalThis.COURSE = [
         "subgroup": "LinkStack 链栈类定义与全套实现",
         "pages": "35–37",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "共享栈与链栈",
           "LinkStack 类模板实现"
         ],
@@ -900,7 +900,7 @@ globalThis.COURSE = [
         "group": "表达式的应用",
         "pages": "39–43",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "表达式求值与转换"
         ],
         "mode": "algorithm"
@@ -911,7 +911,7 @@ globalThis.COURSE = [
         "group": "表达式的应用",
         "pages": "44–52",
         "path": [
-          "栈（后进先出）",
+          "4.1 栈（后进先出）",
           "表达式求值与转换"
         ],
         "mode": "algorithm"
@@ -922,7 +922,7 @@ globalThis.COURSE = [
         "group": "队列",
         "pages": "54–61",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "顺序队列与循环队列",
           "队列原理与循环判定"
         ],
@@ -934,7 +934,7 @@ globalThis.COURSE = [
         "group": "队列",
         "pages": "62–78",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "顺序队列与循环队列",
           "队列原理与循环判定"
         ],
@@ -947,7 +947,7 @@ globalThis.COURSE = [
         "subgroup": "SeqQueue 循环队列类定义与全套实现",
         "pages": "67–70、78",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "顺序队列与循环队列",
           "SeqQueue 类模板实现"
         ],
@@ -960,7 +960,7 @@ globalThis.COURSE = [
         "subgroup": "SeqQueue 循环队列类定义与全套实现",
         "pages": "71–73、77",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "顺序队列与循环队列",
           "SeqQueue 类模板实现"
         ],
@@ -973,7 +973,7 @@ globalThis.COURSE = [
         "subgroup": "SeqQueue 循环队列类定义与全套实现",
         "pages": "74–76",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "顺序队列与循环队列",
           "SeqQueue 类模板实现"
         ],
@@ -986,7 +986,7 @@ globalThis.COURSE = [
         "subgroup": "SeqQueue 循环队列类定义与全套实现",
         "pages": "68",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "顺序队列与循环队列",
           "SeqQueue 类模板实现"
         ],
@@ -998,7 +998,7 @@ globalThis.COURSE = [
         "group": "队列",
         "pages": "79–90",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "链式队列与调度应用",
           "链式队列原理"
         ],
@@ -1011,7 +1011,7 @@ globalThis.COURSE = [
         "subgroup": "LinkQueue 链式队列类定义与全套实现",
         "pages": "80–83、86",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "链式队列与调度应用",
           "LinkQueue 类模板实现"
         ],
@@ -1024,7 +1024,7 @@ globalThis.COURSE = [
         "subgroup": "LinkQueue 链式队列类定义与全套实现",
         "pages": "84–85、90",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "链式队列与调度应用",
           "LinkQueue 类模板实现"
         ],
@@ -1037,7 +1037,7 @@ globalThis.COURSE = [
         "subgroup": "LinkQueue 链式队列类定义与全套实现",
         "pages": "87–89",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "链式队列与调度应用",
           "LinkQueue 类模板实现"
         ],
@@ -1049,7 +1049,7 @@ globalThis.COURSE = [
         "group": "队列",
         "pages": "91–92",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "链式队列与调度应用",
           "变体与车厢调度"
         ],
@@ -1061,7 +1061,7 @@ globalThis.COURSE = [
         "group": "队列",
         "pages": "93–99",
         "path": [
-          "队列（先进先出）",
+          "4.2 队列（先进先出）",
           "链式队列与调度应用",
           "变体与车厢调度"
         ],
@@ -1073,7 +1073,7 @@ globalThis.COURSE = [
         "group": "递归",
         "pages": "101–103、111–115",
         "path": [
-          "递归与消除递归",
+          "4.3 递归与消除递归",
           "递归工作栈与分解"
         ],
         "mode": "recursion"
@@ -1084,7 +1084,7 @@ globalThis.COURSE = [
         "group": "递归",
         "pages": "104–110",
         "path": [
-          "递归与消除递归",
+          "4.3 递归与消除递归",
           "递归工作栈与分解"
         ],
         "mode": "recursion"
@@ -1095,7 +1095,7 @@ globalThis.COURSE = [
         "group": "递归",
         "pages": "116–118",
         "path": [
-          "递归与消除递归",
+          "4.3 递归与消除递归",
           "优化与显式栈模拟"
         ],
         "mode": "recursion"
@@ -1106,7 +1106,7 @@ globalThis.COURSE = [
         "group": "递归",
         "pages": "119–121",
         "path": [
-          "递归与消除递归",
+          "4.3 递归与消除递归",
           "优化与显式栈模拟"
         ],
         "mode": "recursion"
@@ -1117,7 +1117,7 @@ globalThis.COURSE = [
         "group": "递归",
         "pages": "122–125",
         "path": [
-          "递归与消除递归",
+          "4.3 递归与消除递归",
           "优化与显式栈模拟"
         ],
         "mode": "recursion"
@@ -1139,7 +1139,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "3–4",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "串的概念、存储与操作"
         ],
         "mode": "concept"
@@ -1150,7 +1150,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "5–16",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "串的概念、存储与操作"
         ],
         "mode": "concept"
@@ -1161,7 +1161,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "17–20",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "串的概念、存储与操作"
         ],
         "mode": "concept"
@@ -1172,7 +1172,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "21–30",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "串的概念、存储与操作"
         ],
         "mode": "algorithm"
@@ -1183,7 +1183,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "31–33",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "串的概念、存储与操作"
         ],
         "mode": "algorithm"
@@ -1194,7 +1194,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "34–60",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "String 类实现",
           "内存布局、构造与赋值"
         ],
@@ -1207,7 +1207,7 @@ globalThis.COURSE = [
         "subgroup": "String 串类定义与全套实现",
         "pages": "35–36",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "String 类实现",
           "内存布局、构造与赋值"
         ],
@@ -1220,7 +1220,7 @@ globalThis.COURSE = [
         "subgroup": "String 串类定义与全套实现",
         "pages": "37–41",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "String 类实现",
           "内存布局、构造与赋值"
         ],
@@ -1233,7 +1233,7 @@ globalThis.COURSE = [
         "subgroup": "String 串类定义与全套实现",
         "pages": "42–46",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "String 类实现",
           "内存布局、构造与赋值"
         ],
@@ -1246,7 +1246,7 @@ globalThis.COURSE = [
         "subgroup": "String 串类定义与全套实现",
         "pages": "47、50–52、57–58",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "String 类实现",
           "子串、编辑与运算符"
         ],
@@ -1259,7 +1259,7 @@ globalThis.COURSE = [
         "subgroup": "String 串类定义与全套实现",
         "pages": "47、53–56",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "String 类实现",
           "子串、编辑与运算符"
         ],
@@ -1272,7 +1272,7 @@ globalThis.COURSE = [
         "subgroup": "String 串类定义与全套实现",
         "pages": "48–49、59–60",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "String 类实现",
           "子串、编辑与运算符"
         ],
@@ -1284,7 +1284,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "61–68",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "模式匹配算法"
         ],
         "mode": "algorithm"
@@ -1295,7 +1295,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "69–88、92–107、108–109",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "模式匹配算法"
         ],
         "mode": "algorithm"
@@ -1306,7 +1306,7 @@ globalThis.COURSE = [
         "group": "字符串",
         "pages": "89–90",
         "path": [
-          "字符串与模式匹配",
+          "5.1 字符串与模式匹配",
           "模式匹配算法"
         ],
         "mode": "algorithm"
@@ -1317,7 +1317,7 @@ globalThis.COURSE = [
         "group": "数组",
         "pages": "110–116",
         "path": [
-          "数组与稀疏矩阵",
+          "5.2 数组与稀疏矩阵",
           "数组寻址与三元组"
         ],
         "mode": "formula"
@@ -1328,7 +1328,7 @@ globalThis.COURSE = [
         "group": "稀疏矩阵",
         "pages": "117–123",
         "path": [
-          "数组与稀疏矩阵",
+          "5.2 数组与稀疏矩阵",
           "数组寻址与三元组"
         ],
         "mode": "concept"
@@ -1339,7 +1339,7 @@ globalThis.COURSE = [
         "group": "稀疏矩阵",
         "pages": "124–126",
         "path": [
-          "数组与稀疏矩阵",
+          "5.2 数组与稀疏矩阵",
           "矩阵转置与十字链表"
         ],
         "mode": "algorithm"
@@ -1350,7 +1350,7 @@ globalThis.COURSE = [
         "group": "稀疏矩阵",
         "pages": "127–130",
         "path": [
-          "数组与稀疏矩阵",
+          "5.2 数组与稀疏矩阵",
           "矩阵转置与十字链表"
         ],
         "mode": "algorithm"
@@ -1361,7 +1361,7 @@ globalThis.COURSE = [
         "group": "稀疏矩阵",
         "pages": "131–140",
         "path": [
-          "数组与稀疏矩阵",
+          "5.2 数组与稀疏矩阵",
           "矩阵转置与十字链表"
         ],
         "mode": "pointer"
@@ -1372,7 +1372,7 @@ globalThis.COURSE = [
         "group": "广义表",
         "pages": "141–146",
         "path": [
-          "广义表",
+          "5.3 广义表",
           "表头表尾与链式存储"
         ],
         "mode": "concept"
@@ -1383,7 +1383,7 @@ globalThis.COURSE = [
         "group": "广义表",
         "pages": "147–156",
         "path": [
-          "广义表",
+          "5.3 广义表",
           "表头表尾与链式存储"
         ],
         "mode": "pointer"
@@ -1394,7 +1394,7 @@ globalThis.COURSE = [
         "group": "广义表",
         "pages": "157–166",
         "path": [
-          "广义表",
+          "5.3 广义表",
           "递归操作与多元多项式"
         ],
         "mode": "recursion"
@@ -1405,7 +1405,7 @@ globalThis.COURSE = [
         "group": "广义表",
         "pages": "167–175",
         "path": [
-          "广义表",
+          "5.3 广义表",
           "递归操作与多元多项式"
         ],
         "mode": "concept"
@@ -2149,30 +2149,6 @@ globalThis.COURSE = [
         ]
       }
     ],
-    "topicPages": true,
-    "topicSlugs": {
-      "6.2 二叉树": "binary-tree",
-      "6.2 二叉树/二叉树的基础": "binary-basics",
-      "6.2 二叉树/二叉树的六大性质": "binary-properties",
-      "6.2 二叉树/二叉树的存储结构": "binary-storage",
-      "6.2 二叉树/二叉树的基本操作": "binary-operations",
-      "6.2 二叉树/二叉树的遍历": "binary-traversal",
-      "6.2 二叉树/二叉树遍历的应用": "binary-applications",
-      "6.2 二叉树/线索二叉树": "threaded-tree",
-      "6.3 堆": "heap",
-      "6.4 哈夫曼树与编码": "huffman",
-      "6.4 哈夫曼树与编码/哈夫曼树的基础": "huffman-basics",
-      "6.4 哈夫曼树与编码/哈夫曼树的构造": "huffman-construction",
-      "6.4 哈夫曼树与编码/哈夫曼编码": "huffman-coding",
-      "6.5 树与森林": "forest",
-      "6.5 树与森林/树的存储结构": "tree-storage",
-      "6.5 树与森林/树、森林与二叉树的转换": "forest-conversion",
-      "6.5 树与森林/树的遍历": "tree-traversal",
-      "6.5 树与森林/森林的遍历": "forest-traversal",
-      "6.6 等价类与并查集": "union-find",
-      "6.6 等价类与并查集/等价类": "equivalence",
-      "6.6 等价类与并查集/并查集": "union-find-operations"
-    },
     "legacyRedirects": {
       "tree-terms": "ch06-tree",
       "binary-properties": "ch06-bt-what",
@@ -2210,7 +2186,7 @@ globalThis.COURSE = [
         "group": "图的基本概念",
         "pages": "2–4",
         "path": [
-          "图的概念与存储",
+          "7.1 图的概念与存储",
           "七桥建模与图术语"
         ],
         "mode": "concept"
@@ -2221,7 +2197,7 @@ globalThis.COURSE = [
         "group": "图的基本概念",
         "pages": "6–12",
         "path": [
-          "图的概念与存储",
+          "7.1 图的概念与存储",
           "七桥建模与图术语"
         ],
         "mode": "concept"
@@ -2232,7 +2208,7 @@ globalThis.COURSE = [
         "group": "图的存储结构",
         "pages": "14–28",
         "path": [
-          "图的概念与存储",
+          "7.1 图的概念与存储",
           "邻接矩阵与邻接表"
         ],
         "mode": "algorithm"
@@ -2243,7 +2219,7 @@ globalThis.COURSE = [
         "group": "图的存储结构",
         "pages": "29–44",
         "path": [
-          "图的概念与存储",
+          "7.1 图的概念与存储",
           "邻接矩阵与邻接表"
         ],
         "mode": "pointer"
@@ -2254,7 +2230,7 @@ globalThis.COURSE = [
         "group": "图的存储结构",
         "pages": "45–56",
         "path": [
-          "图的概念与存储",
+          "7.1 图的概念与存储",
           "邻接矩阵与邻接表"
         ],
         "mode": "pointer"
@@ -2265,7 +2241,7 @@ globalThis.COURSE = [
         "group": "图的存储结构",
         "pages": "57–59",
         "path": [
-          "图的概念与存储",
+          "7.1 图的概念与存储",
           "邻接多重表与十字链表"
         ],
         "mode": "pointer"
@@ -2276,7 +2252,7 @@ globalThis.COURSE = [
         "group": "图的存储结构",
         "pages": "60–61",
         "path": [
-          "图的概念与存储",
+          "7.1 图的概念与存储",
           "邻接多重表与十字链表"
         ],
         "mode": "pointer"
@@ -2287,7 +2263,7 @@ globalThis.COURSE = [
         "group": "遍历与连通性",
         "pages": "64–70",
         "path": [
-          "图的遍历与连通性",
+          "7.2 图的遍历与连通性",
           "DFS、BFS 与连通分量"
         ],
         "mode": "algorithm"
@@ -2298,7 +2274,7 @@ globalThis.COURSE = [
         "group": "遍历与连通性",
         "pages": "71–76",
         "path": [
-          "图的遍历与连通性",
+          "7.2 图的遍历与连通性",
           "DFS、BFS 与连通分量"
         ],
         "mode": "algorithm"
@@ -2309,7 +2285,7 @@ globalThis.COURSE = [
         "group": "遍历与连通性",
         "pages": "77–78",
         "path": [
-          "图的遍历与连通性",
+          "7.2 图的遍历与连通性",
           "DFS、BFS 与连通分量"
         ],
         "mode": "algorithm"
@@ -2320,7 +2296,7 @@ globalThis.COURSE = [
         "group": "最小生成树",
         "pages": "79、81–82",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "最小生成树（MST）"
         ],
         "mode": "concept"
@@ -2331,7 +2307,7 @@ globalThis.COURSE = [
         "group": "最小生成树",
         "pages": "83–102",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "最小生成树（MST）"
         ],
         "mode": "algorithm"
@@ -2342,7 +2318,7 @@ globalThis.COURSE = [
         "group": "最小生成树",
         "pages": "103–112",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "最小生成树（MST）"
         ],
         "mode": "algorithm"
@@ -2353,7 +2329,7 @@ globalThis.COURSE = [
         "group": "最短路径",
         "pages": "113、115–127",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "最短路径算法"
         ],
         "mode": "algorithm"
@@ -2364,7 +2340,7 @@ globalThis.COURSE = [
         "group": "最短路径",
         "pages": "128–134",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "最短路径算法"
         ],
         "mode": "algorithm"
@@ -2375,7 +2351,7 @@ globalThis.COURSE = [
         "group": "最短路径",
         "pages": "135–139",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "最短路径算法"
         ],
         "mode": "algorithm"
@@ -2386,7 +2362,7 @@ globalThis.COURSE = [
         "group": "活动网络",
         "pages": "141–153",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "活动网络（AOV / AOE）"
         ],
         "mode": "algorithm"
@@ -2397,7 +2373,7 @@ globalThis.COURSE = [
         "group": "活动网络",
         "pages": "154–171",
         "path": [
-          "经典图算法",
+          "7.3 经典图算法",
           "活动网络（AOV / AOE）"
         ],
         "mode": "algorithm"

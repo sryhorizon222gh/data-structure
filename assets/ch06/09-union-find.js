@@ -193,7 +193,8 @@
         ['Union（合并两集合）', '先查两个代表。代表不同，就把两个集合合成一组。']
       ]},
       {type: 'prose', text: '若数组给每个元素单独存组标签，合并时可能要扫过整个数组，找到并改掉其中一组的所有标签，耗时 $O(n)$。用树维护集合时，找到两个根后只需更新根项。'}
-    ]
+    ],
+    summary: '并查集把动态连通性问题收束成 Find（找代表）和 Union（合并两棵树）两个核心操作。'
   });
 
   add({
@@ -230,9 +231,10 @@ int UFSets<ElemType>::GetOrder(ElemType e) const {
   while (p < size && sets[p].data != e) ++p;
   return p == size ? -1 : p;
 }`,
-        explain: [['sets[i]', '双亲下标可以直接访问数组中的另一项。'], ['GetOrder', '按 data 顺序扫描，找不到时返回 -1。']]
+        explain: [['sets[i]', '双亲下标可以直接访问数组中的另一项。'], ['GetOrder', '按 data 顺序扫描，找不到时返回 -1。'], ['Differ(a, b)', '课件类模板另提供判异接口，比较 Find(a) != Find(b) 即可判断两者是否分属不同集合。']]
       }
-    ]
+    ],
+    summary: '同一个 parent 域兼顾两种信息：负数表示树根和集合大小，非负整数表示双亲下标。'
   });
 
   const findStart = [-4, 0, -1, 0, 3];
@@ -258,7 +260,8 @@ int UFSets<ElemType>::GetOrder(ElemType e) const {
       t('start', '从 ' + query + ' 的下标 ' + start + ' 出发。', forest(findStart, [start]));
       climb(findStart, start, (mark, note, path) => t(mark, note, forest(findStart, path)));
       return t.frames;
-    }
+    },
+    summary: 'Find 只沿双亲链向上爬到负根为止，单次查询耗时与结点所在深度直接相关。'
   });
 
   const normal = 'a:d';
@@ -285,7 +288,8 @@ int UFSets<ElemType>::GetOrder(ElemType e) const {
     splitDefault: true,
     run({initial = 'sample', commands = normal} = {}) {
       return mergeTrace(commands, initial === 'single' ? names.map(() => -1) : sample.slice(), false);
-    }
+    },
+    summary: '先判同根再合并；若不限制挂接方向，连续合并可能把树拉成高 $n$ 层的单链。'
   });
 
   const weightedExample = 'a:d';
@@ -313,7 +317,8 @@ int UFSets<ElemType>::GetOrder(ElemType e) const {
     splitDefault: true,
     run({initial = 'sample', commands = weightedExample} = {}) {
       return mergeTrace(commands, initial === 'single' ? names.map(() => -1) : sample.slice(), true);
-    }
+    },
+    summary: '总把小树挂到大树下，保证任意树高不超过 $\\lfloor \\log_2 n \\rfloor + 1$，避免单链退化。'
   });
 
   add({
@@ -355,6 +360,7 @@ int UFSets<ElemType>::GetOrder(ElemType e) const {
         t('done', '返回根 ' + names[r] + '，根项仍为 ' + parent[r] + '。', forest(parent, [r]));
       }
       return t.frames;
-    }
+    },
+    summary: '第一次查找顺手把路径压平直连树根，后续再查同一路径上的任意结点只需一跳。'
   });
 })(globalThis.DS);
